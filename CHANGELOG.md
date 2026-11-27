@@ -2,6 +2,40 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo, seguindo o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.5.0] - 2026-11-27
+
+### Adicionado
+- **Pacote Cinematográfico (`~44 MB` somados • `0` conflitos `WTHR` com `DAWN v2`):**
+  - `#10 Dialogue Interface ReShaped` (`60 KB` • `ESL`, mantendo `#09 Nordic SkyHUD`).
+  - `#49 360 Walk and Run Standalone` (`750 KB`, posicionado acima de `#50 Verolevi Animations AiO`).
+  - `#70 Picta Series - Improved Sky Meshes` (`980 KB`, 162 malhas de céu acima de `#71 DAWN v2`).
+  - `#72 DVLaSS - Dynamic Volumetric Lighting and Sun Shadows` (`5,16 MB` • `ESL`).
+  - `#73 Volumetric Mists- Mainland and Solstheim (Performance version)` (`1,97 MB`).
+  - `#74 R.A.S.S. (Shaders and Effects)` (`25,54 MB`, v3.2 calibrada com `DAWN v2`).
+  - `#80 Window Shadows RT - Updated (Standalone)` (`9,60 MB`, 147 feixes volumétricos de janela acima de `#81 Luminosity` → `#82 RLO Interiors`).
+- **Pacote "Magos Grandiosos" (`1K` VRAM-Safe):**
+  - `#08 Kittytails VFX AIO` (`2,79 MB` • `.esl` topo fixo), `#15 Odin - Skyrim Magic Overhaul (SWF Edition)` (`33,90 MB`), `#16 KittyTail Spells AiO` (`55,00 MB`), `#17 Strange Runes Lite` (`22,79 MB`), `#18 Praedy's Staves AiO 1k (Default Version)` (`64,59 MB` • `ESL`) e `#38 Opulent Outfits 1K Mage Robe Overhaul` (`101,87 MB`).
+- **Grama Viva 2026 & Florestas Míticas (`Zona 9`):**
+  - `#52 Wildlands Renewal - DCE Version (Grass Only)` (`241,17 MB` • `ESL`, revestindo barrancos com trepadeiras 3D via `#25 High Quality Ivy Replacer 1k`) + `#53 Wildlands Renewal - Green Tundra Patch` (`4,1 KB` • `ESL`).
+  - `#57 Fabled Forests of Mythic Proportions 1K` (`91,79 MB` • *BeanPVGaming*) em substituição à variante *Author's Choice 1k*.
+- **Estabilidade, Duelos & Utilitários de Controle:**
+  - `#83 Modern Brawl Bug Fix [XB1]`, `#84 [XB1] Insignificant Object Remover` e `#85 Debug Menu`.
+- **Calibração In-Game "Cinema 35mm / Over-the-Shoulder"** no Cockpit (`Busty Skeevers` `Side +25` + `Adaptive ON` + `DOF 0.20`, `DAWN v2`, `Display Enhancements`, `R.A.S.S.` e `VioLens Player Killmove Immunity = ON`).
+
+### Alterado
+- **Consolidação VRAM-Safe `1K512` (`87` Mods • `7,16 GiB` / `15,00 GB` • `~7,84 GiB` livres — economia líquida de `-3,90 GiB` vs. `v2.3.1`):**
+  - Substituídos `SRP Architecture 2K Part 1 & 2` (`3,19 GiB`) + `Illustrious Whiterun 2K` (`536,8 MB`) por `#26 SRP Architecture & DLCs 1k512` (`686,11 MB`).
+  - Substituído `Skyland Bits and Bobs` (`797,2 MB`) por `#21 Skytone - Myriad of Miscellanea - Performance` (`74,79 MB`).
+  - Substituído `GDB's The Revenge` (`154,5 MB`, que zerava regeneração de atributos via *ESCO*) por `#50 Verolevi Animations AiO` (`7,40 MB`).
+  - Substituídos `JK's Interiors AiO`, `Lux v 7.1` e seus 6 patches pelo trio leve `#80 Window Shadows RT` → `#81 Luminosity Lighting Overhaul v 4.2` → `#82 RLO Interiors - No Light Source Changes`.
+  - Substituído o trio `Skoglendi + Origins of Forest + Cathedral 3D Pine Grass` por `Wildlands Renewal - DCE + Green Tundra Patch`.
+
+### Removido
+- Removidos `Sons of Skyrim (SWF) 2k` (`342,4 MB`) e `Legacy of Ysgramor (SWF) 2k` (`70,4 MB`, crash de malha left-hand em Jorrvaskr) — cobertos em `1K` por `#35 Simply Realistic Armors & Weapons`.
+- Removido preventivamente `Simple Performance INI Tweaks` (forçava `iMinGrassSize=75` reduzindo em ~45% a densidade da grama).
+
+---
+
 ## [2.3.1] - 2026-11-17
 
 ### Corrigido

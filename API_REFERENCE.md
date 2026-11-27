@@ -1,49 +1,50 @@
 # Referência Técnica de Dados, Estado e Automação (`API_REFERENCE.md`)
 
-**Versão:** `v2.3.1`
+**Versão:** `v2.5.0`
 
 Embora o **Cockpit Skyrim SE 2026 — Xbox Series S** seja uma aplicação web `100%` estática hospedada no GitHub Pages (sem backend proprietário nem coleta de dados), este documento especifica formalmente os **3 contratos técnicos** utilizados pelo painel:
 1. Schema do Manifesto Binário Auditado (`data/verified_v2_manifest.json` e `window.MODS`).
 2. Schema de Persistência Local (`localStorage` indexado por UUID + Exportação/Importação JSON).
-3. Endpoints Públicos da **Bethesda.net UGC Mods REST API v2** acionados exclusivamente no navegador do próprio usuário pelos scripts opcionais de automação da aba *3. Ajuste / Sync V2.3*.
+3. Endpoints Públicos da **Bethesda.net UGC Mods REST API v2** acionados exclusivamente no navegador do próprio usuário pelos scripts opcionais de automação da aba *3. Ajuste / Sync V2.5*.
 
 ---
 
 ## 1. Contrato do Manifesto de Mods (`data/verified_v2_manifest.json`)
 
-Cada um dos `82` itens ordenados de `#01` a `#82` segue a estrutura auditada diretamente nos cabeçalhos binários `.ckm` / `TES4` / `.bsa`:
+Cada um dos `87` itens ordenados de `#01` a `#87` segue a estrutura auditada diretamente nos cabeçalhos binários `.ckm` / `TES4` / `.bsa`:
 
 ```json
 {
-  "id": 32,
-  "bnetId": "4f64358b-a5df-4790-bac1-4ac33cf114da",
-  "legacyId": 4313632,
-  "title": "Simply Realistic Armors & Weapons",
-  "author": "BraccaMykar79",
+  "id": 52,
+  "bnetId": "91a34e6a-f189-40ee-813f-841e0b8eca23",
+  "legacyId": null,
+  "title": "Wildlands Renewal - DCE Version (Grass Only)",
+  "author": "CegoPorts",
   "published": true,
   "deleted": false,
   "marketplace": false,
-  "bytes": 709554979,
-  "sizeMb": 676.68,
+  "bytes": 252882411,
+  "sizeMb": 241.17,
   "files": [
-    "Real General Tullius.esp",
-    "Real General Tullius.ini",
-    "Real General Tullius.bsa"
+    "Groundcover.esp",
+    "Groundcover.ini",
+    "Groundcover_xbox.bsa"
   ],
   "deps": [
     "Skyrim.esm",
-    "Update.esm"
+    "Update.esm",
+    "Dragonborn.esm"
   ]
 }
 ```
 
 | Campo | Tipo | Descrição |
 | :--- | :--- | :--- |
-| `id` | `number` (`1..82`) | Posição estrita na Logical Load Order (`LLO2`), onde `1` = topo e `82` = rodapé no Xbox. |
+| `id` | `number` (`1..87`) | Posição estrita na Logical Load Order (`LLO2`), onde `1` = topo e `87` = rodapé no Xbox. |
 | `bnetId` | `string` (UUID v4) | Identificador canônico do pacote Xbox em `https://creations.bethesda.net/en/skyrim/details/{bnetId}`. |
 | `legacyId` | `number \| null` | ID numérico legado (pré-2024) usado como metadado secundário de *bookmark*. |
 | `bytes` / `sizeMb` | `number` | Tamanho binário real do arquivo `.ckm` de Xbox (`XBOXSERIESX` / `XBOXONE`). |
-| `files` | `string[]` | Plugins (`.esm`/`.esp`/`.esl`) e arquivos `.bsa` extraídos na partição `Data\` do console. |
+| `files` | `string[]` | Plugins (`.esm`/`.esp`/`.esl`), arquivos `.ini` e `.bsa` extraídos na partição `Data\` do console. |
 | `deps` | `string[]` | Lista de *Master Files* (`TES4/MAST`) exigidos acima da posição `id`. |
 
 ---
@@ -51,19 +52,19 @@ Cada um dos `82` itens ordenados de `#01` a `#82` segue a estrutura auditada dir
 ## 2. Contrato de Estado do Usuário (`localStorage` & Backup `.json`)
 
 - **Chave `localStorage`:** `skyrim_se_2026_xbox_cockpit_v2_ultra`
-- **Indexação Resiliente por UUID (`v2.3.0+`):** As marcações de cada mod são gravadas pela chave `mod.bnetId` (com leitura retrocompatível de `state.mods[id]`), preservando o progresso do usuário mesmo quando itens entram ou saem da lista.
+- **Indexação Resiliente por UUID (`v2.3.0+`):** As marcações de cada mod são gravadas pela chave `mod.bnetId` (com leitura retrocompatível de `state.mods[id]`), preservando o progresso do usuário entre upgrades (`v2.3.1` → `v2.5.0`) mesmo quando os números de slot mudam.
 - **Formato de Exportação (`skyrim_se_2026_xbox_progresso.json`):**
 
 ```json
 {
   "mods": {
     "fe05e888-47cb-445d-a070-bb3aa5765c99": { "web": true, "dl": true, "ord": true },
-    "4f64358b-a5df-4790-bac1-4ac33cf114da": { "web": true, "dl": true, "ord": false }
+    "91a34e6a-f189-40ee-813f-841e0b8eca23": { "web": true, "dl": true, "ord": true }
   },
   "calib": {
     "c1": true,
     "c2": true,
-    "c3": false
+    "c4": true
   }
 }
 ```
@@ -78,9 +79,9 @@ Cada um dos `82` itens ordenados de `#01` a `#82` segue a estrutura auditada dir
 
 | Função Global | Parâmetros | Comportamento |
 | :--- | :--- | :--- |
-| `switchTab(tab)` | `'llo' \| 'size' \| 'auto' \| 'enb'` | Alterna entre Ordem LLO2, Ordem por Tamanho, Ajuste/Automação e Calibração In-Game. |
-| `toggleStage(id, stage)` | `id: 1..82`, `stage: 'web' \| 'dl' \| 'ord'` | Alterna etapa concluída do mod (indexado por `bnetId`), recalcula barras de progresso/espaço e salva no `localStorage`. |
-| `markWebOnOpen(id)` | `id: 1..82` | Marca `web = true` de forma assíncrona (`80ms`) ao seguir o link nativo `<a target="_blank">` sem bloquear a navegação mobile. |
+| `switchTab(tab)` | `'llo' \| 'size' \| 'auto' \| 'enb'` | Alterna entre Ordem LLO2 (`#01→#87`), Ordem por Tamanho, Ajuste/Sync V2.5 e Calibração Cinema/DAWN. |
+| `toggleStage(id, stage)` | `id: 1..87`, `stage: 'web' \| 'dl' \| 'ord'` | Alterna etapa concluída do mod (indexado por `bnetId`), recalcula barras de progresso/espaço e salva no `localStorage`. |
+| `markWebOnOpen(id)` | `id: 1..87` | Marca `web = true` de forma assíncrona (`80ms`) ao seguir o link nativo `<a target="_blank">` sem bloquear a navegação mobile. |
 | `copyText(txt, label)` | `txt: string`, `label: string` | Cópia resiliente em 3 níveis: `navigator.clipboard.writeText` (HTTPS GitHub Pages) → `document.execCommand('copy')` → Modal selecionável. |
 | `exportState()` / `importState(ev)` | — | Exporta ou restaura o progresso completo entre PC e celular via arquivo `.json`. |
 
@@ -88,7 +89,7 @@ Cada um dos `82` itens ordenados de `#01` a `#82` segue a estrutura auditada dir
 
 ## 4. Endpoints Bethesda.net Consumidos pelos Scripts de Console (`Aba 3`)
 
-Os scripts gerados na aba **3. Ajuste / Sync V2.3** executam **exclusivamente dentro da aba autenticada do usuário** em `https://creations.bethesda.net/en/skyrim/library` (nenhuma credencial transita pelo GitHub Pages):
+Os scripts gerados na aba **3. Ajuste / Sync V2.5** executam **exclusivamente dentro da aba autenticada do usuário** em `https://creations.bethesda.net/en/skyrim/library` (nenhuma credencial transita pelo GitHub Pages):
 
 | Método & Endpoint (`https://api.bethesda.net`) | Finalidade | Payload / Query |
 | :--- | :--- | :--- |

@@ -1,8 +1,8 @@
 {
   "name": "skyrim-xbox-series-s-loadorder",
-  "version": "2.3.1",
+  "version": "2.5.0",
   "private": true,
-  "description": "Cockpit Interativo Mobile-First e Blueprint Técnico Auditado (LLO2 V2.3 Híbrido & VRAM-Safe — 82 Mods, 11,06 GiB / 15 GB) para Skyrim Special Edition no Xbox Series S.",
+  "description": "Cockpit Interativo Mobile-First e Blueprint Técnico Auditado (LLO2 V2.5.0 Cinema Mítico, Magos Grandiosos & VRAM-Safe — 87 Mods, 7,16 GiB / 15 GB) para Skyrim Special Edition no Xbox Series S.",
   "scripts": {
     "test": "node scripts/validate_repo.js"
   },
