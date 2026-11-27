@@ -2,6 +2,22 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo, seguindo o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.6.0] - 2026-11-27
+
+### Adicionado
+- **Arquitetura Dual-Console (`Xbox Series S / X` + `Xbox One Fat / S`):**
+  - **Modal Inicial de Seleção de Videogame (`#consoleSelectModal`)** exibida no primeiro acesso e acessível a qualquer momento pelo botão *"Comparar Consoles"*.
+  - **Seletor Persistente no Cabeçalho (`Series S 15 GB` | `Xbox One Fat 5 GB`)** que adapta instantaneamente a cor de destaque (`#38bdf8` vs. `#22c55e`), listas LLO2, teto de espaço, scripts `Smart-Sync`, avisos de instalação e calibração in-game — mantendo o progresso compartilhado por UUID (`bnetId`).
+- **Load Order Dedicado & Auditado para Xbox One Fat / S (`data/verified_xb1_fat_manifest.json` + `docs/load_order_xbox_one_fat_5gb.md`):**
+  - `61` Creations (`3,77 GiB` / `5,00 GB` • `~1,23 GiB` livres • `0` erros `TES4/MAST` • `0` AE pago • `0` `.swf` inseguro) preservando 100% da base medieval, Pacote Magos Grandiosos, `SRP 1k512`, `Verolevi + 360°`, `DAWN v2 + DVLaSS + Window Shadows RT + Luminosity + RLO`, com adaptações específicas para `~5 GB` RAM DDR3 e CPU Jaguar (`A SMIM Against God`, `SRP Dungeons 1k512`, `Tamrielic Textures 1K + Green Option`, `Skytone Cubemaps`, `New Legion 1k`, `Unplayable Faction Armors 1k`, `Divine Embers HD`, `Skoglendi + Less Grass 60 Version`, `Mari's Flora 1K`, `Happy Little Trees - Larger Trees`, `Spaghetti's AIO / Capitals and Towns / Trees in Cities` e `Lanterns of Skyrim SE`).
+- **Botão `Copiar Lista Ordenada (.txt)`** na Aba 3 para exportação limpa em texto da ordem do console ativo.
+
+### Alterado
+- **Aba `3. Instalação do Zero / Sync` 100% Reformulada:** Substituído o card histórico de migração incremental `V2.3 → V2.5` por um roteiro linear em 4 etapas para recomeçar hoje do zero (1. Zerar 100% da `My Library` na Bethesda.net; 2. Rodar `Smart-Sync` adaptado ao console selecionado; 3. Limpar Espaço Reservado no Xbox e baixar em lote; 4. Montar em Modo Offline + `Quit` + Hard Reset), acompanhado de tabela comparativa entre Series S e Xbox One Fat.
+- **Suíte Gatekeeper (`scripts/validate_repo.js`) & Workflow GitHub Pages:** Expandidos para auditar ambos os manifestos (`87/87` + `61/61`), testar alternância de console em `node:vm` e publicar todos os manifestos `.json` em `_site/data/`.
+
+---
+
 ## [2.5.0] - 2026-11-27
 
 ### Adicionado

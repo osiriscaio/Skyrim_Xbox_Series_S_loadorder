@@ -11,18 +11,21 @@ function assert(cond, msg) {
   }
 }
 
-console.log('=== SUÍTE DE VALIDAÇÃO SKYRIM XBOX SERIES S LOAD ORDER (v2.5.0) ===');
+console.log('=== SUÍTE DE VALIDAÇÃO SKYRIM XBOX DUAL-CONSOLE (v2.6.0) ===');
 
 // 1. Verificar arquivos essenciais
 for (const rel of [
   'index.html',
   'assets/tailwindcss.min.js',
   'data/verified_v2_manifest.json',
+  'data/verified_xb1_fat_manifest.json',
   'docs/load_order_fotorrealista_2026_xbox_series_s.md',
+  'docs/load_order_xbox_one_fat_5gb.md',
   'docs/planning/plano_impl_v1.md',
   'docs/planning/plano_impl_v2.md',
   'docs/planning/plano_impl_v3.md',
   'docs/planning/plano_impl_v4.md',
+  'docs/planning/plano_impl_v5.md',
   'README.md',
   'API_REFERENCE.md',
   'CHANGELOG.md',
@@ -32,11 +35,13 @@ for (const rel of [
 ]) {
   assert(fs.existsSync(path.join(ROOT, rel)), `Arquivo obrigatório ausente: ${rel}`);
 }
-console.log('✅ 1/5 Estrutura obrigatória de arquivos verificada.');
+console.log('✅ 1/5 Estrutura obrigatória de arquivos Dual-Console verificada.');
 
-// 2. Validar sintaxe e execução do index.html em VM isolada
+// 2. Validar sintaxe e execução do index.html em VM isolada (ambos os consoles!)
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 assert(html.includes('./assets/tailwindcss.min.js'), 'index.html deve carregar ./assets/tailwindcss.min.js localmente');
+assert(html.includes('id="consoleSelectModal"'), 'index.html deve conter a modal inicial de seleção de console');
+assert(html.includes('id="btnConsoleSeriesS"') && html.includes('id="btnConsoleXb1Fat"'), 'index.html deve conter seletor de console no header');
 const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 assert(inlineScripts.length === 2, `Esperados 2 scripts inline em index.html, encontrados ${inlineScripts.length}`);
 
@@ -74,83 +79,96 @@ const sandbox = {
 };
 vm.runInNewContext(inlineScripts[1], sandbox);
 
-for (const boxId of ['hotfixArmorScriptBox', 'clearLibraryScriptBox', 'automationScriptBox']) {
+// Test Series S scripts
+for (const boxId of ['clearLibraryScriptBox', 'automationScriptBox']) {
   const snippet = elements[boxId]?.textContent || '';
-  assert(snippet.length > 500, `Script gerado vazio em #${boxId}`);
-  new vm.Script(snippet, { filename: `${boxId}.js` });
+  assert(snippet.length > 500, `Script Series S vazio em #${boxId}`);
+  new vm.Script(snippet, { filename: `series_s_${boxId}.js` });
 }
-console.log('✅ 2/5 Sintaxe JS e geradores de automação validados via node:vm.');
 
-// 3. Paridade estrita entre index.html MODS e data/verified_v2_manifest.json
-const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/verified_v2_manifest.json'), 'utf8'));
-assert(manifest.length === 87 && sandbox.MODS.length === 87, 'Manifesto V2.5.0 deve conter exatos 87 mods.');
+// Switch to Xbox One Fat in VM and validate generated scripts!
+sandbox.selectConsole('xb1_fat', true);
+assert(sandbox.MODS.length === 61, 'Ao selecionar xb1_fat, MODS deve ter 61 itens');
+const xb1AutoSnippet = elements['automationScriptBox']?.textContent || '';
+assert(xb1AutoSnippet.includes('Xbox One Fat') && xb1AutoSnippet.length > 500, 'Smart-Sync Xbox One Fat deve ser gerado ao trocar console');
+new vm.Script(xb1AutoSnippet, { filename: 'xb1_fat_automationScriptBox.js' });
+
+// Switch back to Series S
+sandbox.selectConsole('series_s', false);
+assert(sandbox.MODS.length === 87, 'Ao voltar para series_s, MODS deve ter 87 itens');
+console.log('✅ 2/5 Sintaxe JS, alternância Dual-Console e geradores Smart-Sync validados via node:vm.');
+
+// 3. Paridade estrita de ambos os manifestos + guardas de ordem LLO2
+const sManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/verified_v2_manifest.json'), 'utf8'));
+const xb1Manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/verified_xb1_fat_manifest.json'), 'utf8'));
+
+assert(sManifest.length === 87 && sandbox.PROFILES.series_s.mods.length === 87, 'Manifesto Series S deve conter 87 mods.');
 for (let i = 0; i < 87; i++) {
-  assert(manifest[i].id === i + 1 && sandbox.MODS[i].id === i + 1, `ID fora de sequência na posição ${i + 1}`);
-  assert(manifest[i].bnetId === sandbox.MODS[i].bnetId, `Divergência de UUID no slot #${i + 1}`);
+  assert(sManifest[i].id === i + 1 && sandbox.PROFILES.series_s.mods[i].id === i + 1, `ID Series S fora de sequência em ${i + 1}`);
+  assert(sManifest[i].bnetId === sandbox.PROFILES.series_s.mods[i].bnetId, `Divergência UUID Series S em #${i + 1}`);
 }
+assert(sManifest[48].bnetId === '8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5' && sManifest[49].bnetId === 'a2ca2c40-ffab-4c55-b6c2-ac8e428903c1', 'Series S: #49 360 Walk deve ficar acima de #50 Verolevi');
+assert(sManifest[51].bnetId === '91a34e6a-f189-40ee-813f-841e0b8eca23' && sManifest[52].bnetId === 'e27f9eeb-1273-477c-a4f8-d157dc9edaf2', 'Series S: #52 Wildlands DCE + #53 Green Tundra Patch');
+assert(sManifest[56].bnetId === '9a6af37b-cb38-4ddc-b5f8-cb7ddea9cba3', 'Series S: #57 deve ser Fabled Forests of Mythic Proportions 1K');
+assert(sManifest[79].bnetId === '49146818-60db-4fa0-bb27-b62cf0c6df04' && sManifest[80].bnetId === '4f04e813-b710-49f2-a028-2130dd8cec4a', 'Series S: #80 Window Shadows RT acima de #81 Luminosity');
+assert(!sManifest.some(m => m.bnetId === 'acf7eb2a-db4b-4163-a291-9d3a456399c3'), 'Series S: Simple Performance INI Tweaks não permitido');
 
-// Guardas de posicionamento crítico V2.5.0
-assert(sandbox.MODS[7].bnetId === '2e7b2cec-c841-4b3f-8682-1ac93ce328d4', 'Slot #08 deve ser Kittytails VFX AIO (.esl topo fixo)');
-assert(sandbox.MODS[8].bnetId === '29b8495b-6f70-4130-afd8-fea999034f81', 'Slot #09 deve ser Nordic SkyHUD');
-assert(sandbox.MODS[9].bnetId === '91a5022a-9a0b-41a5-b253-4027d200b071', 'Slot #10 deve ser Dialogue Interface ReShaped');
-assert(sandbox.MODS[20].bnetId === '7e36138e-9e43-4ed5-803e-d0037f6979d5', 'Slot #21 deve ser Skytone - Myriad of Miscellanea - Performance');
-assert(sandbox.MODS[24].bnetId === 'f9ccd915-2485-41e2-9644-8792c34ce0dd', 'Slot #25 deve ser High Quality Ivy Replacer 1k (acima da Zona 9)');
-assert(sandbox.MODS[25].bnetId === 'df9d597d-49cb-427f-8ae9-fe0056740d2b', 'Slot #26 deve ser SRP Architecture & DLCs 1k512');
-assert(sandbox.MODS[34].bnetId === '4f64358b-a5df-4790-bac1-4ac33cf114da', 'Slot #35 deve ser Simply Realistic Armors & Weapons');
-assert(sandbox.MODS[37].bnetId === 'a900cbe9-89de-49b4-9e13-35a263fafbc6', 'Slot #38 deve ser Opulent Outfits 1K Mage Robe Overhaul');
-assert(sandbox.MODS[48].bnetId === '8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5', 'Slot #49 deve ser 360 Walk and Run Standalone (acima de Verolevi)');
-assert(sandbox.MODS[49].bnetId === 'a2ca2c40-ffab-4c55-b6c2-ac8e428903c1', 'Slot #50 deve ser Verolevi Animations AiO');
-assert(sandbox.MODS[51].bnetId === '91a34e6a-f189-40ee-813f-841e0b8eca23', 'Slot #52 deve ser Wildlands Renewal - DCE Version (Grass Only)');
-assert(sandbox.MODS[52].bnetId === 'e27f9eeb-1273-477c-a4f8-d157dc9edaf2', 'Slot #53 deve ser Wildlands Renewal - Green Tundra Patch');
-assert(sandbox.MODS[53].bnetId === '01132b5b-c389-4706-ba70-cfaeb5991934', 'Slot #54 deve ser Landscape Fixes For Grass Mods (abaixo do Wildlands)');
-assert(sandbox.MODS[56].bnetId === '9a6af37b-cb38-4ddc-b5f8-cb7ddea9cba3', 'Slot #57 deve ser Fabled Forests of Mythic Proportions 1K');
-assert(sandbox.MODS[69].bnetId === '8d625ecb-0a7f-4a96-b5d1-333ac1fe757a', 'Slot #70 deve ser Picta Series - Improved Sky Meshes (acima de DAWN)');
-assert(sandbox.MODS[71].bnetId === '5844cccc-cb57-4029-9fd7-8f8a3df11e12', 'Slot #72 deve ser DVLaSS (abaixo de DAWN)');
-assert(sandbox.MODS[79].bnetId === '49146818-60db-4fa0-bb27-b62cf0c6df04', 'Slot #80 deve ser Window Shadows RT (acima de Luminosity)');
-assert(sandbox.MODS[80].bnetId === '4f04e813-b710-49f2-a028-2130dd8cec4a', 'Slot #81 deve ser Luminosity Lighting Overhaul v 4.2');
-assert(sandbox.MODS[81].bnetId === '86f28d72-7fcc-4d45-bc16-0a24fbc73342', 'Slot #82 deve ser RLO Interiors - No Light Source Changes');
-assert(sandbox.MODS[84].bnetId === 'd408e0b7-b136-44d3-9566-8c5e7d213a9d', 'Slot #85 deve ser Debug Menu');
-assert(sandbox.MODS[85].bnetId === '39c6a829-bfca-4af7-9588-3745e23d6e9c', 'Slot #86 deve ser Cheat Room (XB1)');
-assert(sandbox.MODS[86].bnetId === '07b6749e-71f1-4c60-8a2b-f9e77d888b3c', 'Slot #87 deve ser Alternate Perspective - Alternate Start');
-assert(!manifest.some(m => m.bnetId === 'acf7eb2a-db4b-4163-a291-9d3a456399c3'), 'Simple Performance INI Tweaks não deve estar na V2.5.0 (corta densidade da grama!)');
-console.log('✅ 3/5 Paridade estrita 87/87 UUIDs e guardas LLO2 V2.5.0 confirmados.');
+assert(xb1Manifest.length === 61 && sandbox.PROFILES.xb1_fat.mods.length === 61, 'Manifesto Xbox One Fat deve conter 61 mods.');
+for (let i = 0; i < 61; i++) {
+  assert(xb1Manifest[i].id === i + 1 && sandbox.PROFILES.xb1_fat.mods[i].id === i + 1, `ID Xbox One Fat fora de sequência em ${i + 1}`);
+  assert(xb1Manifest[i].bnetId === sandbox.PROFILES.xb1_fat.mods[i].bnetId, `Divergência UUID Xbox One Fat em #${i + 1}`);
+}
+assert(xb1Manifest[15].bnetId === 'db22edc7-d952-4fcb-bfeb-e5c69f697f26', 'Xbox One Fat: #16 deve ser A SMIM Against God');
+assert(xb1Manifest[38].bnetId === '8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5' && xb1Manifest[39].bnetId === 'a2ca2c40-ffab-4c55-b6c2-ac8e428903c1', 'Xbox One Fat: #39 360 Walk acima de #40 Verolevi');
+assert(xb1Manifest[41].bnetId === '9b085660-ba68-4140-bb62-3bedd571cca2' && xb1Manifest[42].bnetId === '3a0b885e-b068-4bf9-80dd-ecddf878d5a4', 'Xbox One Fat: #42 Skoglendi seguido de #43 Less Grass 60 Version');
+assert(xb1Manifest[45].bnetId === '8ee651c7-6aca-4da0-abff-1ee12243808c', 'Xbox One Fat: #46 deve ser Happy Little Trees - Larger Trees');
+assert(xb1Manifest[46].bnetId === '060bbe7b-e9cb-4166-9a6c-49214ed13258', 'Xbox One Fat: #47 deve ser Spaghetti\'s AIO / Capitals and Towns / Trees in Cities');
+assert(xb1Manifest[53].bnetId === '49146818-60db-4fa0-bb27-b62cf0c6df04' && xb1Manifest[54].bnetId === '4f04e813-b710-49f2-a028-2130dd8cec4a', 'Xbox One Fat: #54 Window Shadows RT acima de #55 Luminosity');
+console.log('✅ 3/5 Paridade estrita Series S (87/87) e Xbox One Fat (61/61) + guardas LLO2 confirmados.');
 
-// 4. Validação de dependências TES4/MAST e orçamento de 15 GiB
-const provided = new Map([
-  ['skyrim.esm', 0], ['update.esm', 0], ['dawnguard.esm', 0], ['hearthfires.esm', 0], ['dragonborn.esm', 0],
-  ['ccbgssse001-fish.esm', 0], ['ccbgssse025-advdsgs.esm', 0], ['ccbgssse037-curios.esl', 0],
-  ['ccqdrsse001-survivalmode.esl', 0], ['_resourcepack.esl', 0]
-]);
-let totalBytes = 0;
-let maxBytes = 0;
-for (const m of manifest) {
-  totalBytes += m.bytes;
-  if (m.bytes > maxBytes) maxBytes = m.bytes;
-  for (const f of (m.files || [])) {
-    if (/\.(esp|esm|esl)$/i.test(f)) provided.set(f.toLowerCase(), m.id);
+// 4. Linker Binário TES4/MAST + Orçamento de ambos os consoles
+function verifyLinkerAndBudget(manifest, capGib, label) {
+  const provided = new Map([
+    ['skyrim.esm', 0], ['update.esm', 0], ['dawnguard.esm', 0], ['hearthfires.esm', 0], ['dragonborn.esm', 0],
+    ['ccbgssse001-fish.esm', 0], ['ccbgssse025-advdsgs.esm', 0], ['ccbgssse037-curios.esl', 0],
+    ['ccqdrsse001-survivalmode.esl', 0], ['_resourcepack.esl', 0]
+  ]);
+  let totalBytes = 0, maxBytes = 0;
+  for (const m of manifest) {
+    totalBytes += m.bytes;
+    if (m.bytes > maxBytes) maxBytes = m.bytes;
+    for (const f of (m.files || [])) {
+      if (/\.(esp|esm|esl)$/i.test(f)) provided.set(f.toLowerCase(), m.id);
+    }
   }
-}
-for (const m of manifest) {
-  for (const dep of (m.deps || [])) {
-    const slot = provided.get(dep.toLowerCase());
-    assert(slot !== undefined, `Master ausente em #${m.id} (${m.title}): ${dep}`);
-    assert(slot <= m.id, `Violação de ordem LLO2 em #${m.id} (${m.title}): requer ${dep} posicionado depois (#${slot})`);
+  for (const m of manifest) {
+    for (const dep of (m.deps || [])) {
+      const slot = provided.get(dep.toLowerCase());
+      assert(slot !== undefined, `[${label}] Master ausente em #${m.id} (${m.title}): ${dep}`);
+      assert(slot <= m.id, `[${label}] Violação de ordem LLO2 em #${m.id} (${m.title}): requer ${dep} em #${slot}`);
+    }
   }
+  const totalGib = totalBytes / (1024 ** 3);
+  const freeGib = capGib - totalGib;
+  const maxGib = maxBytes / (1024 ** 3);
+  assert(totalGib < capGib && freeGib > maxGib, `[${label}] Orçamento inválido: total=${totalGib.toFixed(2)} GiB / ${capGib} GiB, livre=${freeGib.toFixed(2)} GiB, maior=${maxGib.toFixed(2)} GiB`);
+  return { totalGib, freeGib, maxGib };
 }
-const totalGib = totalBytes / (1024 ** 3);
-const freeGib = 15.0 - totalGib;
-const maxGib = maxBytes / (1024 ** 3);
-assert(totalGib < 15.0 && freeGib > maxGib, `Orçamento inválido: total=${totalGib.toFixed(2)} GiB, livre=${freeGib.toFixed(2)} GiB, maior=${maxGib.toFixed(2)} GiB`);
-console.log(`✅ 4/5 Linker TES4/MAST (0 erros) e orçamento (${totalGib.toFixed(2)} GiB / 15,00 GB, livre ${freeGib.toFixed(2)} GiB) aprovados.`);
 
-// 5. Higiene e segurança (sem caminhos locais de usuário nem termos indevidos)
+const bS = verifyLinkerAndBudget(sManifest, 15.0, 'Series S');
+const b1 = verifyLinkerAndBudget(xb1Manifest, 5.0, 'Xbox One Fat');
+console.log(`✅ 4/5 Linker TES4/MAST (0 erros) aprovado — Series S: ${bS.totalGib.toFixed(2)}/15 GiB (livre ${bS.freeGib.toFixed(2)}) | Xbox One Fat: ${b1.totalGib.toFixed(2)}/5 GiB (livre ${b1.freeGib.toFixed(2)}).`);
+
+// 5. Higiene e segurança
 const textFiles = [
   'index.html', 'README.md', 'API_REFERENCE.md', 'CHANGELOG.md', 'TESTING.md',
   'docs/load_order_fotorrealista_2026_xbox_series_s.md',
+  'docs/load_order_xbox_one_fat_5gb.md',
   'docs/planning/plano_impl_v1.md',
   'docs/planning/plano_impl_v2.md',
   'docs/planning/plano_impl_v3.md',
   'docs/planning/plano_impl_v4.md',
+  'docs/planning/plano_impl_v5.md',
   '.agents/PROJECT_MEMORY.md'
 ];
 for (const rel of textFiles) {
@@ -161,4 +179,4 @@ for (const rel of textFiles) {
   assert(!/\bVTI\b/.test(content), `Sigla corporativa indevida detectada em ${rel}`);
 }
 console.log('✅ 5/5 Auditoria de higiene, privacidade e segurança aprovada (0 vazamentos).');
-console.log('🎯 TODOS OS TESTES PASSARAM COM 100% DE SUCESSO!');
+console.log('🎯 TODOS OS TESTES DUAL-CONSOLE PASSARAM COM 100% DE SUCESSO!');

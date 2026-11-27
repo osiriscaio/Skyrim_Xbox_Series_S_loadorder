@@ -7,10 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'%3E%3Cpath d='M12 2L15.5 9L22 12L15.5 15L12 22L8.5 15L2 12L8.5 9L12 2Z'/%3E%3C/svg%3E" />
-  <title>Cockpit Skyrim SE 2026 — Xbox Series S (V2.5.0 Cinema Mítico)</title>
+  <title>Cockpit Skyrim SE 2026 — Xbox Series S &amp; Xbox One Fat (V2.6.0)</title>
   <script src="./assets/tailwindcss.min.js"></script>
   <script>
-    // Aplica tema escuro padrão apenas se aberto fora do Antigravity (ex: direto no celular ou Chrome/Edge local)
     (function () {
       var root = document.documentElement;
       var bg = getComputedStyle(root).getPropertyValue('--background').trim();
@@ -37,7 +36,6 @@
     })();
   </script>
   <style>
-    /* Blindagem Mobile-First, WCAG 2.5.8 (44x44px) e Fallback Offline/Visualizador Mobile */
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: contain; }
     body {
@@ -76,9 +74,67 @@
 
   <noscript>
     <div style="margin:12px;padding:14px;border-radius:12px;background:#1e293b;color:#f8fafc;border:2px solid #38bdf8;font-size:14px;line-height:1.45;">
-      <strong>⚠️ Pré-visualização limitada (WhatsApp / Arquivos):</strong> este visualizador bloqueia botões interativos. Toque no ícone de <strong>Compartilhar / Menu (⋮ ou ↗)</strong> e escolha <strong>"Abrir no Chrome"</strong> ou <strong>"Abrir no Safari"</strong> para usar o painel completo!
+      <strong>⚠️ Pré-visualização limitada:</strong> abra este link no <strong>Chrome</strong> ou <strong>Safari</strong> para usar os botões interativos e o seletor de console!
     </div>
   </noscript>
+
+  <!-- Modal Inicial de Seleção de Videogame (Abre no primeiro acesso ou ao clicar em "Trocar Console") -->
+  <div id="consoleSelectModal" role="dialog" aria-modal="true" aria-labelledby="consoleModalTitle" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 overflow-y-auto">
+    <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 sm:p-6 w-full max-w-2xl space-y-4 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--primary)] border border-[var(--border)] mb-1.5">
+            SKYRIM SE 2026 • COCKPIT DUAL-CONSOLE (V2.6.0)
+          </div>
+          <h2 id="consoleModalTitle" class="text-lg sm:text-xl font-bold text-[var(--foreground)] leading-snug">
+            Qual console Xbox você vai configurar hoje?
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Toda a página — lista LLO2, teto de espaço, scripts <em>Smart-Sync</em> e calibração in-game — se adapta automaticamente ao hardware escolhido. Você pode alternar a qualquer momento no cabeçalho!
+          </p>
+        </div>
+        <button id="btnCloseConsoleModal" type="button" onclick="closeConsoleModal()" class="touch-target px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer shrink-0" aria-label="Fechar seleção">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Card Series S / X -->
+        <button type="button" onclick="selectConsole('series_s', true)" class="touch-target text-left flex flex-col justify-between gap-3 p-4 rounded-2xl bg-[var(--background)] border-2 border-[#38bdf8]/70 hover:border-[#38bdf8] transition-all duration-200 cursor-pointer">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#38bdf8]/20 text-[#38bdf8]">15,00 GB CAP • GDDR6</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">87 Mods</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[var(--foreground)]">Xbox Series S / X</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Cinema Mítico &amp; Magos Grandiosos</strong> (<code>7,16 GiB</code> • <code>~7,84 GiB</code> livres). Inclui <em>Wildlands Renewal DCE</em>, <em>Fabled Forests Mythic 1K</em>, <em>Fortified + Capital Whiterun</em>, <em>Great Cities</em>, <em>JK's Skyrim</em>, <em>Pandorable</em>, <em>Fluffworks 2K</em> e <em>R.A.S.S.</em>
+            </p>
+          </div>
+          <div class="inline-flex items-center justify-center w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#38bdf8] text-[#082f49]">
+            Montar para Series S / X →
+          </div>
+        </button>
+
+        <!-- Card Xbox One Fat / S -->
+        <button type="button" onclick="selectConsole('xb1_fat', true)" class="touch-target text-left flex flex-col justify-between gap-3 p-4 rounded-2xl bg-[var(--background)] border-2 border-[#22c55e]/70 hover:border-[#22c55e] transition-all duration-200 cursor-pointer">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#22c55e]/20 text-[#22c55e]">5,00 GB CAP • DDR3-SAFE</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">61 Mods</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[var(--foreground)]">Xbox One Fat / S</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Clássica Estável &amp; Magos Grandiosos</strong> (<code>3,77 GiB</code> • <code>~1,23 GiB</code> livres). Mesma base medieval, magias, <em>SRP 1k512</em>, <em>Verolevi</em>, <em>DAWN v2</em> e <em>Window Shadows RT</em> — otimizada para <code>~5 GB</code> DDR3 sem CTD!
+            </p>
+          </div>
+          <div class="inline-flex items-center justify-center w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#22c55e] text-[#052e16]">
+            Montar para Xbox One Fat →
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Hero & Compact Telemetry -->
   <header class="border-b border-[var(--border)] bg-[var(--background)]">
@@ -92,46 +148,61 @@
               </svg>
             </span>
             <h1 class="text-base sm:text-xl font-bold tracking-tight text-[var(--foreground)] leading-snug">
-              Skyrim SE 2026 — Cockpit Xbox Series S
+              Skyrim SE 2026 — Cockpit Xbox
             </h1>
-            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-              V2.5.0 • Cinema Mítico
+            <span id="headerBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--primary)] border border-[var(--border)]">
+              V2.6.0 • Series S (15 GB)
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
-            Edição Cinematográfica Mítica, Magos Grandiosos &amp; VRAM-Safe (<code>1440p @ 45–60 FPS</code>) • <a href="https://github.com/osiriscaio/Skyrim_Xbox_Series_S_loadorder" target="_blank" rel="noopener noreferrer" class="underline text-[var(--primary)]">Repositório GitHub ↗</a>
+          <p id="headerSubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Edição Cinema Mítico, Magos Grandiosos &amp; VRAM-Safe (<code>1440p @ 45–60 FPS</code>) • <a href="https://github.com/osiriscaio/Skyrim_Xbox_Series_S_loadorder" target="_blank" rel="noopener noreferrer" class="underline text-[var(--primary)]">Repositório GitHub ↗</a>
           </p>
         </div>
 
-        <!-- Quick Action Buttons -->
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-          <button id="btnNextPending" onclick="openNextPending()" class="touch-target col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-all duration-200 shadow-sm cursor-pointer">
-            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span id="btnNextPendingLabel">Abrir Próximo Pendente (#01)</span>
-          </button>
-
-          <button onclick="exportState()" class="touch-target inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all duration-200 cursor-pointer" title="Exportar progresso em JSON">
-            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Exportar
-          </button>
-
-          <div class="grid grid-cols-2 gap-2 sm:contents">
-            <label class="touch-btn touch-target inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all duration-200 cursor-pointer" title="Importar progresso JSON">
-              <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              Importar
-              <input type="file" accept=".json" class="hidden" onchange="importState(event)" />
-            </label>
-
-            <button onclick="resetProgress()" class="touch-target inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] transition-all duration-200 cursor-pointer">
-              Zerar
+        <!-- Console Switcher Pill in Header (1-Tap Switch!) -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <div role="group" aria-label="Selecionar Console Xbox" class="grid grid-cols-2 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] gap-1">
+            <button type="button" id="btnConsoleSeriesS" onclick="selectConsole('series_s', false)" class="touch-target px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold border-0 transition-all duration-200 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+              Series S (15 GB)
+            </button>
+            <button type="button" id="btnConsoleXb1Fat" onclick="selectConsole('xb1_fat', false)" class="touch-target px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold border-0 transition-all duration-200 cursor-pointer bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+              Xbox One Fat (5 GB)
             </button>
           </div>
+          <button type="button" onclick="openConsoleModal()" class="touch-target inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all cursor-pointer" title="Comparar e escolher console">
+            Comparar Consoles
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 mt-3">
+        <button id="btnNextPending" onclick="openNextPending()" class="touch-target col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-all duration-200 shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="btnNextPendingLabel">Abrir Próximo Pendente (#01)</span>
+        </button>
+
+        <button onclick="exportState()" class="touch-target inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all duration-200 cursor-pointer" title="Exportar progresso em JSON">
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Exportar
+        </button>
+
+        <div class="grid grid-cols-2 gap-2 sm:contents">
+          <label class="touch-btn touch-target inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all duration-200 cursor-pointer" title="Importar progresso JSON">
+            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Importar
+            <input type="file" accept=".json" class="hidden" onchange="importState(event)" />
+          </label>
+
+          <button onclick="resetProgress()" class="touch-target inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] transition-all duration-200 cursor-pointer">
+            Zerar
+          </button>
         </div>
       </div>
 
@@ -176,7 +247,7 @@
             <div id="barSpace" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 47.7%"></div>
           </div>
           <p id="statDoubleSpaceHint" class="hidden sm:block text-xs text-[var(--muted-foreground)] mt-1 truncate">
-            Livre: ~7,84 GiB (VRAM Series S c/ Folga!)
+            Livre: ~7,84 GiB
           </p>
         </div>
       </div>
@@ -194,7 +265,7 @@
           2. Por Tamanho (GB)
         </button>
         <button id="tab-auto" onclick="switchTab('auto')" class="touch-target w-full sm:w-auto px-2.5 sm:px-3.5 py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition-all duration-200 cursor-pointer">
-          3. Ajuste / Sync V2.5
+          3. Instalação do Zero / Sync
         </button>
         <button id="tab-enb" onclick="switchTab('enb')" class="touch-target w-full sm:w-auto px-2.5 sm:px-3.5 py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition-all duration-200 cursor-pointer">
           4. Calibração Cinema / DAWN
@@ -205,6 +276,19 @@
 
   <main class="max-w-7xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6">
 
+    <!-- Active Console Context Banner -->
+    <div id="profileBanner" class="bg-[var(--card)] border-l-4 border-[var(--primary)] border-t border-r border-b border-t-[var(--border)] border-r-[var(--border)] border-b-[var(--border)] rounded-xl p-3.5 sm:p-4 mb-4 sm:mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 id="profileBannerTitle" class="text-xs sm:text-sm font-bold text-[var(--primary)]"></h2>
+          <p id="profileBannerDesc" class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="toggleOtherConsole()" id="btnQuickSwitchConsole" class="touch-target px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all cursor-pointer shrink-0">
+          Alternar Console ⇄
+        </button>
+      </div>
+    </div>
+
     <!-- TAB 1 & 2: MOD LIST VIEW -->
     <section id="view-mods">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 mb-4 sm:mb-5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
@@ -214,13 +298,13 @@
             type="text"
             aria-label="Filtrar mods por nome, número ou zona"
             oninput="renderModList()"
-            placeholder="Buscar #26 SRP 1k512, #50 Verolevi, #52 Wildlands, #57 Mythic, #72 DVLaSS, #80 Window Shadows..."
+            placeholder="Buscar mods por nome, número ou zona..."
             class="touch-target w-full px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-base sm:text-sm bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]"
           />
         </div>
         <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
           <select id="statusFilter" aria-label="Filtrar por etapa concluída" onchange="renderModList()" class="touch-target w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-base sm:text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">
-            <option value="all">Todos os 87 itens (V2.5.0 Cinema Mítico + Magos + VRAM-Safe)</option>
+            <option id="optFilterAll" value="all">Todos os itens</option>
             <option value="pending_web">Faltam adicionar na Web</option>
             <option value="pending_dl">Faltam baixar no Xbox</option>
             <option value="pending_ord">Faltam ordenar na LLO2</option>
@@ -237,153 +321,169 @@
       <div id="modsContainer" class="space-y-5 sm:space-y-6"></div>
     </section>
 
-    <!-- TAB 3: AUTOMATION & MOBILE 1-TAP UPGRADE V2.5 -->
+    <!-- TAB 3: CLEAN INSTALL FROM SCRATCH (ADAPTA 100% AO CONSOLE SELECIONADO!) -->
     <section id="view-auto" class="hidden space-y-5 sm:space-y-6">
-      <!-- Surgical Upgrade V2.3 -> V2.5 Card -->
-      <div class="bg-[var(--card)] border-2 border-[var(--accent)] rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--accent)]/20 text-[var(--accent)] mb-1">
-              UPGRADE V2.5.0 • CINEMA MÍTICO + MAGOS GRANDIOSOS + GRAMADO VIVO (-3,90 GiB!)
-            </div>
-            <h3 class="text-base font-bold text-[var(--foreground)] wrap-anywhere">Estabilidade Máxima (7,16 GiB / 15 GB • ~7,84 GiB Livres) com Visual de Cinema Épico!</h3>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-relaxed">
-              Consolida todas as evoluções validadas no Xbox Series S: <strong>SRP 1k512 + Myriad Performance</strong> (tira 3,9 GiB de pressão da VRAM), <strong>Pacote Magos Grandiosos</strong> (<em>Odin + KittyTail + Strange Runes + Praedy's Staves 1K + Opulent Outfits 1K</em>), <strong>Verolevi + 360° Walk</strong> (no lugar de <em>GDB</em>), <strong>Wildlands Renewal DCE + Green Tundra</strong>, <strong>Fabled Forests Mythic 1K</strong> e o <strong>Pacote Cinematográfico</strong> (<em>Picta + DVLaSS + Volumetric Mists + R.A.S.S. + Window Shadows RT + Luminosity + RLO + Dialogue ReShaped</em>) + <strong>Debug Menu</strong>!
-            </p>
-          </div>
-          <button onclick="copyHotfixSwapScript()" class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[var(--accent)] text-[#052e16] hover:opacity-90 transition-all duration-200 cursor-pointer shrink-0">
-            Copiar Upgrade V2.5 (PC F12)
-          </button>
-        </div>
-
-        <!-- Direct Mobile 1-Tap Buttons for V2.5 Highlights -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          <a href="https://creations.bethesda.net/en/skyrim/details/91a34e6a-f189-40ee-813f-841e0b8eca23" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-xs sm:text-sm font-semibold text-[var(--foreground)] hover:opacity-90 transition-all">
-            <span>#52 Wildlands Renewal DCE (241 MB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/e27f9eeb-1273-477c-a4f8-d157dc9edaf2" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-xs sm:text-sm font-semibold text-[var(--foreground)] hover:opacity-90 transition-all">
-            <span>#53 Wildlands Green Tundra (4 KB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/9a6af37b-cb38-4ddc-b5f8-cb7ddea9cba3" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-xs sm:text-sm font-semibold text-[var(--foreground)] hover:opacity-90 transition-all">
-            <span>#57 Fabled Forests Mythic 1K (92 MB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/5844cccc-cb57-4029-9fd7-8f8a3df11e12" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-all">
-            <span>#72 DVLaSS Sun Shadows (5,2 MB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/6bb7baf6-63dc-4ab8-b14c-598decd0154b" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-all">
-            <span>#73 Volumetric Mists Perf (2 MB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/d3e6bef1-7eb7-4fc7-abb3-a4c82fc78f1a" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-all">
-            <span>#74 R.A.S.S. Shaders (25,5 MB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/49146818-60db-4fa0-bb27-b62cf0c6df04" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-all">
-            <span>#80 Window Shadows RT (9,6 MB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/8d625ecb-0a7f-4a96-b5d1-333ac1fe757a" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-all">
-            <span>#70 Picta Sky Meshes (980 KB)</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-          <a href="https://creations.bethesda.net/en/skyrim/details/8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5" target="_blank" rel="noopener noreferrer" class="touch-btn touch-target flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-all">
-            <span>#49 360 Walk &amp; Run + #10 Dialogue</span>
-            <span class="text-[var(--primary)] font-bold shrink-0">Abrir ↗</span>
-          </a>
-        </div>
-
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          <strong>Regras de Ordem Estritas V2.5:</strong> (1) <code>#49 360 Walk and Run</code> sempre <strong>acima</strong> de <code>#50 Verolevi</code>; (2) <code>#52 Wildlands Renewal DCE</code> → <code>#53 Green Tundra Patch</code> sempre <strong>acima</strong> de <code>#54 Landscape Fixes</code> e <strong>sem</strong> <code>Simple Performance INI Tweaks</code>; (3) <code>#80 Window Shadows RT</code> sempre <strong>acima</strong> de <code>#81 Luminosity</code> → <code>#82 RLO Interiors</code>. Ordene em <strong>Modo Offline</strong>, feche o jogo (<strong>Quit</strong>) e reinicie o console!
-        </p>
-
-        <details class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
-          <summary class="touch-target flex items-center text-xs sm:text-sm font-semibold text-[var(--foreground)] cursor-pointer">
-            Ver código do Script de Upgrade Cirúrgico V2.3 → V2.5 (Console PC F12)
-          </summary>
-          <pre id="hotfixArmorScriptBox" class="mt-3 pt-3 border-t border-[var(--border)] text-xs text-[var(--foreground)] overflow-x-auto max-h-60 leading-relaxed"></pre>
-        </details>
-      </div>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
-        <h2 class="text-lg font-bold text-[var(--foreground)]">Automação Completa V2.5.0 "Cinema Mítico &amp; Magos Grandiosos" (Smart-Sync 87 Mods • 7,16 GiB)</h2>
-        <p class="text-sm text-[var(--muted-foreground)]">
-          O <strong>Autopilot Smart-Sync REST API v2</strong> abaixo sincroniza sua <code>Library</code> para a lista oficial completa de <strong>87 mods (7,16 GiB)</strong>: remove automaticamente sobras antigas (como <em>SRP 2K</em>, <em>Lux v7.1</em>, <em>JK's Interiors</em>, <em>GDB</em>, <em>Skoglendi</em> e <em>Simple Performance INI</em>), mantém os compartilhados e audita <strong>87/87</strong> no servidor!
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4">
-            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Etapa 1 • Smart-Sync API (~20s)</div>
-            <h3 class="text-sm font-semibold mt-1">Poda Automática + 87 Mods V2.5</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
-              Logado em <code>creations.bethesda.net/en/skyrim/library</code>, cole o script <strong>Passo 1</strong> abaixo no Console (<code>F12</code>). Ele crava exatos <strong>87/87 UUIDs verificados</strong> na sua conta.
-            </p>
-          </div>
-
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4">
-            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Etapa 2 • Download 1-Clique</div>
-            <h3 class="text-sm font-semibold mt-1">7,16 GiB c/ 7,84 GiB Livres</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
-              No Xbox, abra <em>Creations → Options (☰)</em>, ative <em>Disable Missing Creation Check</em> e selecione <strong>"Download all Creations in my Library"</strong> (~7,84 GiB livres — mais de 9× o maior arquivo de 859 MB!).
-            </p>
-          </div>
-
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4">
-            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Etapa 3 • Modo Offline + Quit</div>
-            <h3 class="text-sm font-semibold mt-1">Ordenar #01 → #87 + Hard Reset</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
-              <strong>Segredo Anti-Embaralhamento:</strong> feche o Skyrim, coloque o Xbox em <strong>Modo Offline</strong>, ordene de <code>#01</code> a <code>#87</code>, dê <strong>Quit</strong> no Skyrim e <strong>Reinicie o Console</strong> antes de jogar!
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Browser Console Helper Script (Primary Smart-Sync V2.5) -->
-      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-xl p-5 space-y-4">
+      <!-- Overview: 4-Step Clean Install Roadmap -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-[var(--foreground)]">Passo 1 (Principal) — Autopilot Smart-Sync V2.5: Limpa Sobras + Inscreve os 87 Mods Estáveis (~20s)</h3>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-              1. Logado em <a href="https://creations.bethesda.net/en/skyrim/library" target="_blank" rel="noopener noreferrer" class="underline text-[var(--primary)]">creations.bethesda.net/en/skyrim/library</a>, pressione <code>F12</code> → <strong>Console</strong>.<br/>
-              2. Cole o código abaixo e aperte <code>Enter</code>. Ele remove qualquer mod fora da V2.5, inscreve todos os pacotes calibrados e audita <strong>87/87</strong> no servidor da Bethesda!
-            </p>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--primary)] border border-[var(--border)] mb-1">
+              GUIA COMPLETO DE INSTALAÇÃO LIMPA DO ZERO
+            </div>
+            <h2 id="cleanInstallTitle" class="text-base sm:text-lg font-bold text-[var(--foreground)]">
+              Do Zero ao Skyrim Pronto — Xbox Series S (87 Mods • 7,16 GiB)
+            </h2>
+            <p id="cleanInstallDesc" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
           </div>
-          <button onclick="copyAutomationScript()" id="btnCopyScript" class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-all duration-200 cursor-pointer shrink-0">
-            Copiar Smart-Sync V2.5 (87 Mods)
+          <button type="button" onclick="copyPlainTextOrder()" class="touch-target inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all cursor-pointer shrink-0">
+            Copiar Lista Ordenada (.txt)
           </button>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#f87171]">Passo 1 • Site Bethesda</div>
+            <h3 class="text-sm font-semibold mt-1">Apagar Tudo da Library</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+              Logado em <code>creations.bethesda.net/en/skyrim/library</code> no PC, rode o script do <strong>Passo 1</strong> (<code>F12</code>) para esvaziar 100% os mods antigos da conta.
+            </p>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Passo 2 • Smart-Sync API</div>
+            <h3 id="step2CardTitle" class="text-sm font-semibold mt-1">Inscrever Todos os Mods</h3>
+            <p id="step2CardDesc" class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Passo 3 • No Xbox (Online)</div>
+            <h3 id="step3CardTitle" class="text-sm font-semibold mt-1">Limpar Espaço &amp; Baixar</h3>
+            <p id="step3CardDesc" class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#22c55e]">Passo 4 • Modo Offline</div>
+            <h3 id="step4CardTitle" class="text-sm font-semibold mt-1">Ordenar + Quit + Reiniciar</h3>
+            <p id="step4CardDesc" class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSO 1: ZERAR 100% DA LIBRARY -->
+      <div class="bg-[var(--card)] border border-[#ef4444]/60 rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#f87171] mb-0.5">PASSO 1 — LIMPEZA TOTAL NA BETHESDA.NET (OPCIONAL SE JÁ FOR USAR SMART-SYNC)</div>
+            <h3 class="text-base font-bold text-[var(--foreground)]">Apagar 100% dos Mods Antigos da <code>My Library</code> via Console (F12)</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-relaxed">
+              1. Abra <a href="https://creations.bethesda.net/en/skyrim/library" target="_blank" rel="noopener noreferrer" class="underline text-[var(--primary)]">creations.bethesda.net/en/skyrim/library</a> logado na sua conta Xbox.<br/>
+              2. Aperte <code>F12</code> → aba <strong>Console</strong>, cole o código abaixo e pressione <code>Enter</code>. Ele remove todas as inscrições antigas em segundos!
+            </p>
+          </div>
+          <button onclick="copyClearLibraryScript()" class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[#ef4444]/15 text-[#fca5a5] border border-[#ef4444]/60 hover:bg-[#ef4444]/25 transition-all duration-200 cursor-pointer shrink-0">
+            Copiar Passo 1 (Zerar Library)
+          </button>
+        </div>
+        <pre id="clearLibraryScriptBox" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--foreground)] overflow-x-auto max-h-56 leading-relaxed"></pre>
+      </div>
+
+      <!-- PASSO 2: SMART-SYNC COMPLETO DA LISTA ATIVA -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div id="step2Badge" class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] mb-0.5">PASSO 2 — AUTOPILOT SMART-SYNC</div>
+            <h3 id="step2ScriptTitle" class="text-base font-bold text-[var(--foreground)]">Inscrever Automaticamente Todos os Mods Verificados + Auditoria no Servidor (~20s)</h3>
+            <p id="step2ScriptDesc" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+          </div>
+          <button onclick="copyAutomationScript()" id="btnCopyScript" class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-all duration-200 cursor-pointer shrink-0">
+            Copiar Passo 2 (Smart-Sync)
+          </button>
+        </div>
         <pre id="automationScriptBox" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--foreground)] overflow-x-auto max-h-80 leading-relaxed"></pre>
       </div>
 
-      <!-- Clear Library Helper Script (Optional Step 0) -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-base font-bold text-[var(--foreground)]">Utilitário Opcional — Zerar 100% da <code>Library</code> via API Direta</h3>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-              Só é necessário se algum dia você quiser esvaziar completamente sua conta (o Smart-Sync acima já remove automaticamente os itens fora da lista V2.5).
-            </p>
+      <!-- PASSO 3 & 4: NO XBOX (LIMPAR ESPAÇO, BAIXAR TUDO, MODO OFFLINE + REGRAS ESTRITAS) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#22c55e]">PASSOS 3 &amp; 4 — NO CONSOLE XBOX (DO DOWNLOAD AO LOAD ORDER BLINDADO)</div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">3. Limpar Espaço Reservado &amp; Baixar Tudo em Lote</h3>
+            <ol class="text-xs text-[var(--muted-foreground)] space-y-1.5 pl-4 list-decimal leading-relaxed">
+              <li>No painel do Xbox: <em>Meus Jogos e Apps → Skyrim → Gerenciar Jogo → Dados Salvos → Espaço Reservado (<span id="xboxCapText">15,0 GB</span>) → <strong>Limpar Espaço Reservado</strong></em>.</li>
+              <li>Abra o Skyrim, entre em <strong>Creations</strong>, aperte <strong>Options (☰)</strong> e ative <strong>Disable Missing Creation Check on Save</strong>.</li>
+              <li>Ainda em <strong>Options (☰)</strong>, clique em <strong>"Download all Creations in my Library"</strong> e aguarde concluir.</li>
+            </ol>
+            <p id="xboxSpaceAdvice" class="text-xs text-[var(--primary)] pt-1 leading-relaxed"></p>
           </div>
-          <button onclick="copyClearLibraryScript()" class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition-all duration-200 cursor-pointer shrink-0">
-            Copiar Script API de Limpeza Total
-          </button>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">4. Montar Load Order em Modo Offline (Zero Embaralhamento!)</h3>
+            <ol class="text-xs text-[var(--muted-foreground)] space-y-1.5 pl-4 list-decimal leading-relaxed">
+              <li>Assim que terminar os downloads, <strong>NÃO jogue ainda</strong>: aperte o botão Xbox → <code>☰</code> → <strong>Encerrar (Quit)</strong> no Skyrim.</li>
+              <li>Vá em <strong>Configurações do Xbox → Geral → Rede → Ficar Offline</strong> *(impede o bug online da Bethesda que embaralha e desmarca mods!)*.</li>
+              <li>Abra o Skyrim, entre em <strong>Creations</strong> e ordene de <code>#01</code> ao último seguindo a <strong>Aba 1</strong> no celular.</li>
+              <li>Feche o Skyrim (<strong>Quit</strong>), <strong>segure o botão Xbox → Reiniciar Console (Hard Reset)</strong>, reabra e clique em <strong>New Game</strong>! *(Depois pode reconectar a rede — apenas evite reabrir o menu Creations online.)*</li>
+            </ol>
+            <p id="xboxOrderRules" class="text-xs text-[var(--muted-foreground)] pt-1 leading-relaxed border-t border-[var(--border)]"></p>
+          </div>
         </div>
-        <pre id="clearLibraryScriptBox" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--foreground)] overflow-x-auto max-h-60 leading-relaxed"></pre>
+
+        <!-- Comparativo Resumido Series S vs Xbox One Fat -->
+        <details class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5">
+          <summary class="touch-target flex items-center text-xs sm:text-sm font-semibold text-[var(--foreground)] cursor-pointer">
+            Comparativo Técnico: O que muda entre Xbox Series S (15 GB) e Xbox One Fat (5 GB)?
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[var(--border)] overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--primary)]">
+                  <th class="py-2 pr-3">Pilar</th>
+                  <th class="py-2 pr-3">Xbox Series S / X (87 Mods • 7,16 GiB)</th>
+                  <th class="py-2">Xbox One Fat / S (61 Mods • 3,77 GiB)</th>
+                </tr>
+              </thead>
+              <tbody class="text-[var(--muted-foreground)] divide-y divide-[var(--border)]">
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--foreground)]">Base Compartilhada</td>
+                  <td colspan="2" class="py-2">USSEP, SWF, Realistic Equipment, Reforging (+300 armas), Pacote Magos Grandiosos (Kittytails VFX, Odin, KittyTail Spells, Strange Runes, Praedy's Staves 1K, Opulent Outfits 1K), SRP Architecture 1k512, Simply Realistic Armors, Verolevi + 360° Walk, DAWN v2 + DVLaSS + Picta + Window Shadows RT + Luminosity + RLO, Debug Menu &amp; Cheat Room!</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--foreground)]">SMIM &amp; Malhas</td>
+                  <td class="py-2 pr-3">Super Smim'd 1k + HPP 1K + FYX 3D + Stonewalls 2K</td>
+                  <td class="py-2">A SMIM Against God (182 MB) + Myriad Performance (economiza ~500 MB e vértices!)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--foreground)]">Terreno &amp; Dungeons</td>
+                  <td class="py-2 pr-3">SRP Dungeons 1k + Skyking Fantasia Landscapes</td>
+                  <td class="py-2">SRP Dungeons 1k512 + Tamrielic Textures 1K + Green Option (-510 MB!)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--foreground)]">Grama &amp; Florestas</td>
+                  <td class="py-2 pr-3">Wildlands Renewal DCE + Fabled Forests Mythic 1K + Alpine Whiterun</td>
+                  <td class="py-2">Skoglendi Green Tundra + Less Grass 60 + Mari's Flora 1K + Happy Little Trees Larger (contagem vanilla = 30 FPS firmes!)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--foreground)]">Cidades &amp; NPCs</td>
+                  <td class="py-2 pr-3">Fortified + Capital Whiterun + Great Cities + JK's Skyrim + Pandorable (859 MB)</td>
+                  <td class="py-2">Spaghetti's AIO / Capitals + Trees in Cities (4,2 MB • Zero CTD!) + Bella Beauty (107 MB)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-[var(--foreground)]">Iluminação Externa</td>
+                  <td class="py-2 pr-3">Lux Via + Lux Orbis + Embers XD + Volumetric Mists + R.A.S.S.</td>
+                  <td class="py-2">Lanterns of Skyrim SE (390 KB) + Divine Embers HD (23 MB) — zero peso de draw call na CPU Jaguar!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- TAB 4: IN-GAME CINEMA 35MM + DAWN CALIBRATION -->
+    <!-- TAB 4: IN-GAME CALIBRATION -->
     <section id="view-enb" class="hidden space-y-6">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <h2 class="text-lg font-bold text-[var(--foreground)]">Protocolo Final &amp; Calibração "Cinema 35mm / Over-the-Shoulder + DAWN v2 + R.A.S.S."</h2>
-        <p class="text-sm text-[var(--muted-foreground)]">
-          Com os 87 mods ordenados de <code>#01</code> a <code>#87</code> em <strong>Modo Offline</strong>, aplique estes ajustes in-game em 2 minutos (câmera de cinema, desfoque de lente, sol volumétrico e imunidade a killmove injusto):
-        </p>
-
+        <h2 id="calibTitle" class="text-lg font-bold text-[var(--foreground)]"></h2>
+        <p id="calibIntro" class="text-sm text-[var(--muted-foreground)]"></p>
         <div id="calibChecklist" class="space-y-3 pt-2"></div>
       </div>
     </section>
@@ -407,108 +507,10 @@
 
   <script>
     var STORAGE_KEY = 'skyrim_se_2026_xbox_cockpit_v2_ultra';
+    var PROFILES = {"series_s":{"key":"series_s","label":"Xbox Series S / X","shortLabel":"Series S (15 GB)","badge":"V2.6.0 • Series S (15 GB)","editionTitle":"Edição Cinema Mítico, Magos Grandiosos & VRAM-Safe","subtitle":"1440p @ 45–60 FPS • 87 Mods • 7,16 GiB / 15,00 GB (~7,84 GiB livres)","capGb":15,"capLabel":"15,0 GB","primary":"#38bdf8","primaryFg":"#082f49","searchPlaceholder":"Buscar #26 SRP 1k512, #50 Verolevi, #52 Wildlands, #57 Mythic, #72 DVLaSS, #80 Window Shadows...","filterAllLabel":"Todos os 87 itens (Series S — Cinema Mítico + Magos)","bannerTitle":"Perfil Ativo: Xbox Series S / X (Teto 15,00 GB SSD • ~8,0 GB GDDR6)","bannerDesc":"87 Creations auditadas (7,16 GiB usados • ~7,84 GiB livres): arquitetura SRP 1k512, Wildlands Renewal DCE + Green Tundra, Fabled Forests Mythic 1K, Fortified + Capital Whiterun, Great Cities, JK's Skyrim, Pandorable Mega Pack, Fluffworks 2K, Pacote Magos Grandiosos e Pacote Cinematográfico completo.","cleanInstallSpaceTip":"No Series S restam ~7,84 GiB livres (mais de 9× o maior arquivo de 859 MB), então o download em lote com 1 clique funciona sem nenhum erro de espaço duplo!","cleanInstallOrderRules":"(1) #49 360 Walk and Run sempre ACIMA de #50 Verolevi; (2) #52 Wildlands Renewal DCE → #53 Green Tundra Patch sempre ACIMA de #54 Landscape Fixes (e NUNCA use Simple Performance INI Tweaks); (3) #70 Picta ACIMA de #71 DAWN v2; (4) #80 Window Shadows RT ACIMA de #81 Luminosity → #82 RLO Interiors.","calibTitle":"Calibração In-Game — Xbox Series S (\"Cinema 35mm / Over-the-Shoulder + DAWN v2 + R.A.S.S.\")","calibIntro":"Após montar os 87 mods em Modo Offline e iniciar New Game, aplique estes ajustes em 2 minutos no controle:","calibSteps":[{"key":"s_c1","title":"1. DMH Busty Skeevers — Câmera Cinema 35mm / Over-the-Shoulder","desc":"Abra o livro Busty Skeevers: em 3rd Person Skeever ajuste Side = +25, Height = +5 e Adaptive Skeever = ON (centraliza automaticamente em combate/magia!). Em Display Skeever: FOV = 85–90, DOF = 0.20–0.25, Softening = 0.15, Shadow Fix = ON e Snow Fix = Mode 2."},{"key":"s_c2","title":"2. Cathedral Meditation — Poder Nativo do DAWN v2","desc":"Em Magias → Poderes → Cathedral Meditation: escolha WorldView → \"Vivid\" (1x) + \"Warm\" (1x) para fantasia épica vibrante (ou \"Natural\" 1x para cinema mais sóbrio)."},{"key":"s_c3","title":"3. Display Enhancements — Assinatura Cinema / ENB","desc":"Ative Preset 28 (1x); em Cinematic: Contrast +1, Saturation +1 (ou +2 com a grama verde viva) e Sunlight Scale +2 — combina com os raios solares do DVLaSS!"},{"key":"s_c4","title":"4. R.A.S.S. Options — Imersão Climática na Lente & Armadura","desc":"No livro R.A.S.S. Options, ligue ou desligue individualmente hálito no frio, neve nos ombros, brilho molhado na chuva e gotas na câmera."},{"key":"s_c5","title":"5. VioLens — Combate Justo sem Insta-Kill","desc":"Abra o livro VioLens no inventário e ative \"Player Killmove Immunity = ON\" para nunca sofrer finalização instantânea injusta contra chefes ou inimigos fortes!"}],"mods":[{"id":1,"bnetId":"fe05e888-47cb-445d-a070-bb3aa5765c99","legacyId":2947658,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Unofficial Skyrim Special Edition Patch [USSEP]","query":"Unofficial Skyrim Special Edition Patch [USSEP]","sizeMb":288.54,"note":"Correções essenciais de engine/quests (compatível c/ SE Padrão 1.6+ sem AE pago)."},{"id":2,"bnetId":"d32b3566-b46e-48c7-82c8-3deaa1edd4e9","legacyId":4326928,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Simple Workaround Framework","query":"Simple Workaround Framework","sizeMb":2.14,"note":"Framework base obrigatório p/ armaduras SWF, Odin, Cajados e equipamentos visíveis."},{"id":3,"bnetId":"05c3dd40-b12f-4414-abb8-d389928ba2fc","legacyId":4343041,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Realistic Equipment - SE Edition","query":"Realistic Equipment - SE Edition","sizeMb":11.46,"note":"Exibe espadas duplas, machados e cajados na cintura/costas (SE Edition)."},{"id":4,"bnetId":"ac3ffcd0-2943-47f3-b365-e6fd1b980cc9","legacyId":4344623,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Reforging to the Masses (Weapon Expansion) - SWF Edition","query":"Reforging to the Masses (Weapon Expansion) - SWF Edition","sizeMb":51.88,"note":"Master ESM que distribui +300 armas medievais históricas (alabardas, lanças, montantes) no mundo!"},{"id":5,"bnetId":"8a16bdda-8f83-4f36-840f-c0bffbaca677","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Lux Resources v 2.2 (17102025)","query":"Lux Resources v 2.2 (17102025)","sizeMb":169.86,"note":"Recursos base de lanternas, malhas e feixes para Lux Via e Lux Orbis."},{"id":6,"bnetId":"3152322e-2b4b-4367-ac73-eceaf3766b5f","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Lux Via v 2.2 - Master File","query":"Lux Via v 2.2 - Master File","sizeMb":45.88,"note":"Master file de estradas, pontes e marcos iluminados (FatalIllusion)."},{"id":7,"bnetId":"4f7b6905-47f8-4c7a-a5d5-39026c6339a7","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Lux Orbis v 4.5 - Master File","query":"Lux Orbis v 4.5 - Master File","sizeMb":0.16,"note":"Master file de iluminação externa das cidades e vilas."},{"id":8,"bnetId":"2e7b2cec-c841-4b3f-8682-1ac93ce328d4","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Kittytails VFX AIO","query":"Kittytails VFX AIO","sizeMb":2.79,"note":"Plugin .esl topo fixo: efeitos visuais modernos de fogo, gelo, raios e partículas arcanas!"},{"id":9,"bnetId":"29b8495b-6f70-4130-afd8-fea999034f81","legacyId":4281182,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Nordic SkyHUD","query":"Nordic SkyHUD","sizeMb":0.47,"note":"HUD minimalista nórdica pura (zero conflito .swf c/ menu Creations)."},{"id":10,"bnetId":"91a5022a-9a0b-41a5-b253-4027d200b071","legacyId":null,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Dialogue Interface ReShaped","query":"Dialogue Interface ReShaped","sizeMb":0.06,"note":"ESL: interface de diálogos minimalista no canto da tela estilo cinema (100% compatível c/ Nordic SkyHUD)."},{"id":11,"bnetId":"2d5ff0fe-249d-49f1-9aa5-60043ee44762","legacyId":null,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Kontrol - Updated","query":"Kontrol - Updated","sizeMb":0.0034,"note":"8 atalhos rápidos via LB + D-Pad/Botões no controle Xbox."},{"id":12,"bnetId":"25f42b49-82ad-4218-a2e0-9a6d4e93f5a7","legacyId":4231363,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"DMH Busty Skeevers","query":"DMH Busty Skeevers","sizeMb":0.29,"note":"Câmera Over-the-Shoulder (Side +25, Adaptive ON), DOF 0.20, FOV 90, anti-serrilhado e Shadow/Snow Fix."},{"id":13,"bnetId":"bb5077d5-39f6-46b7-8497-28cdbf7ae038","legacyId":3304897,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Display Enhancements (XB1)","query":"Display Enhancements (XB1)","sizeMb":0.69,"note":"Preset 28 + Sunlight Scale p/ simular ENB cinematográfico sobre o DAWN v2."},{"id":14,"bnetId":"d9cb9a1c-4b5f-4f73-9505-987aa4f0930d","legacyId":4269547,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Audio SFX Overhaul","query":"Audio SFX Overhaul","sizeMb":129.82,"note":"Reverberação física realista de lâminas, armaduras pesadas, vento, chuva e cavernas."},{"id":15,"bnetId":"78e76572-9397-4715-84af-24d41f16ce39","legacyId":4354541,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Odin - Skyrim Magic Overhaul (SWF Edition)","query":"Odin - Skyrim Magic Overhaul (SWF Edition)","sizeMb":33.9,"note":"SWF: reforma completa das escolas de magia com feitiços equilibrados e distribuição via SWF."},{"id":16,"bnetId":"1948d031-5664-49ef-9dce-8c3cea57e223","legacyId":4351878,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"KittyTail Spells AiO","query":"KittyTail Spells AiO","sizeMb":55,"note":"Coletânea épica de magias cinematográficas (estrela, tempestade, fogo abissal e sombras)."},{"id":17,"bnetId":"19023dc4-1a9a-46f8-83ed-c90e4e877488","legacyId":4298654,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Strange Runes Lite","query":"Strange Runes Lite","sizeMb":22.79,"note":"Círculos rúnicos brilhantes girando nas mãos ao preparar magias (versão Lite VRAM-safe)."},{"id":18,"bnetId":"ab0077a0-0736-4f3c-95e8-253aa62cdad5","legacyId":4269994,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Praedy's Staves AiO 1k (Default Version)","query":"Praedy's Staves AiO 1k (Default Version)","sizeMb":64.59,"note":"ESL: todos os cajados do jogo remodelados em 3D 1K com gemas e runas luminosas!"},{"id":19,"bnetId":"87294b6e-6e9d-410c-91ed-6bb9fccac15e","legacyId":4285638,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Super Smim'd 1k","query":"Super Smim'd 1k","sizeMb":502.65,"note":"SMIM completo em 1K BC7 moderno + pontes/treliças 3D de Whiterun (metade da VRAM do SMIM legado!)."},{"id":20,"bnetId":"48f7c830-d51d-4e34-910f-80a9166cbcce","legacyId":4243083,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"LucidAPs' High Poly Project (v5.x) - 1K (with Fixes)","query":"LucidAPs' High Poly Project (v5.x) - 1K (with Fixes)","sizeMb":142.54,"note":"Malhas ultra-3D do HPP v5.x em 1K BC7: elimina pico de VRAM em cidades densas e no Cheat Room!"},{"id":21,"bnetId":"7e36138e-9e43-4ed5-803e-d0037f6979d5","legacyId":4331941,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Skytone - Myriad of Miscellanea - Performance","query":"Skytone - Myriad of Miscellanea - Performance","sizeMb":74.79,"note":"TXTEC Performance (74,8 MB): mobília, louças, baús e objetos ultra-nítidos em 1K/512!"},{"id":22,"bnetId":"e70def02-08fc-4b14-ae1e-e49826063691","legacyId":4321263,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"FYX AIO - Mesh Improvements","query":"FYX AIO - Mesh Improvements","sizeMb":27.05,"note":"Converte torres, paliçadas, rampas, poços e telhados retos em geometria 3D esculpida."},{"id":23,"bnetId":"f47c9a66-4160-458c-a9a4-cc5108e474cb","legacyId":null,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Nordic Stonewalls Terraces (Style1, Nordic)- 2K","query":"Nordic Stonewalls Terraces (Style1, Nordic)- 2K","sizeMb":16.86,"note":"Substitui muros baixos chapados por rochas 3D individuais empilhadas em 2K (mindflux)."},{"id":24,"bnetId":"97fa1d34-4f4c-4e90-ba33-eb5d81e5f6b9","legacyId":null,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Nordic Farmhouse Stonewall - 2k1k","query":"Nordic Farmhouse Stonewall - 2k1k","sizeMb":4.48,"note":"Muros rurais de vilarejos remodelados pedra por pedra em 3D 2K/1K (mindflux)."},{"id":25,"bnetId":"f9ccd915-2485-41e2-9644-8792c34ce0dd","legacyId":null,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"High Quality Ivy Replacer 1k - Variation 1","query":"High Quality Ivy Replacer 1k - Variation 1","sizeMb":9.81,"note":"Heras 3D em paredes medievais — OBRIGATÓRIO manter acima da Zona 9 para os barrancos do Wildlands Renewal DCE!"},{"id":26,"bnetId":"df9d597d-49cb-427f-8ae9-fe0056740d2b","legacyId":4281565,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"SRP Architecture & DLCs 1k512","query":"SRP Architecture & DLCs 1k512","sizeMb":686.11,"note":"Arquitetura Skurkbro v4 completa (686 MB BC7) em todas as cidades e DLCs mantendo folga nos 8 GB GDDR6!"},{"id":27,"bnetId":"36a20bde-06f5-421d-8c35-eade6ae490de","legacyId":4281562,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"SRP Dungeons 1k","query":"SRP Dungeons 1k","sizeMb":476.49,"note":"Ruínas Nórdicas, Dwemer, Cavernas, Minas e Apocrypha com relevo profundo Skurkbro 1K."},{"id":28,"bnetId":"e18692d5-d32b-4ae2-9701-b887527c4abf","legacyId":null,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Whiterun Doors and Gate 2K by todor0v","query":"Whiterun Doors and Gate 2K by todor0v","sizeMb":28.79,"note":"Portões e portas medievais de Whiterun em 2K com ferragens 3D e reflexo metálico."},{"id":29,"bnetId":"09ec0e22-d218-4f5b-8790-1469a2ba3137","legacyId":null,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Skyking Fantasia Landscapes","query":"Skyking Fantasia Landscapes","sizeMb":525.27,"note":"Terrenos vibrantes, musgo verde vivo, rochas nítidas, pontes e estradas em harmonia c/ Wildlands Renewal!"},{"id":30,"bnetId":"4e411d00-d5d6-4212-a9b2-366984105cc3","legacyId":null,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"ERM - Enhanced Rocks and Mountains","query":"ERM - Enhanced Rocks and Mountains","sizeMb":13.11,"note":"Aumenta a poligonagem 3D das montanhas e penhascos."},{"id":31,"bnetId":"2144a6f4-b525-4a0c-9ef2-e41208d06225","legacyId":4150681,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Blended Roads Redone","query":"Blended Roads Redone","sizeMb":21.8,"note":"Pedras de calçamento medieval em alto-relevo 3D nas estradas."},{"id":32,"bnetId":"c04aef31-2293-443f-911f-618775057684","legacyId":4150670,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Hyperborean Snow","query":"Hyperborean Snow","sizeMb":20.05,"note":"Textura de neve cristalina de alta definição."},{"id":33,"bnetId":"79b1ab4b-9277-4e55-9bef-b5bcd7b1d3a2","legacyId":4235981,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Simplicity of Snow","query":"Simplicity of Snow","sizeMb":19.73,"note":"Shader dinâmico de neve realista sob telhados e muralhas."},{"id":34,"bnetId":"c50337a2-215d-4e33-9792-f10dd2aa0901","legacyId":4228043,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Optimized Quality CubeMaps - HD Cube Maps","query":"Optimized Quality CubeMaps - HD Cube Maps","sizeMb":100.49,"note":"CubeMaps HD de PC: faz o aço polido das armaduras e lâminas refletir a luz com realismo metálico!"},{"id":35,"bnetId":"4f64358b-a5df-4790-bac1-4ac33cf114da","legacyId":4313632,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Simply Realistic Armors & Weapons","query":"Simply Realistic Armors & Weapons","sizeMb":676.68,"note":"Base Medieval Unificada do nível 1 ao 80 (Ferro, Aço, Guardas, Orc, Élfica, Vidro, Daédrica, Dragão + Armas Billyro c/ ícones 3D consistentes)."},{"id":36,"bnetId":"61f19279-a197-441d-b331-9f70d4d98d39","legacyId":null,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"New Legion 2k (SWF)","query":"New Legion 2k (SWF)","sizeMb":111.68,"note":"NordWarUA 2K: Legião Imperial inteira com armaduras pesadas históricas em 2K!"},{"id":37,"bnetId":"e43b23d2-cb7c-489f-b235-c9005244bbc5","legacyId":null,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Unplayable Faction Armors SSE 2k SWF","query":"Unplayable Faction Armors SSE 2k SWF","sizeMb":204.86,"note":"NordWarUA 2K: Vigilantes de Stendarr, Mão de Prata e Alik'r com sets medievais exclusivos em 2K!"},{"id":38,"bnetId":"a900cbe9-89de-49b4-9e13-35a263fafbc6","legacyId":4219858,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Opulent Outfits 1K Mage Robe Overhaul","query":"Opulent Outfits 1K Mage Robe Overhaul","sizeMb":101.87,"note":"Túnicas e vestes luxuosas exclusivas dos magos e Colégio de Winterhold em 1K puro VRAM-safe!"},{"id":39,"bnetId":"2815fe8a-1a3e-47d1-8712-f13fe97b404d","legacyId":4316242,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Divergence - Compendium of Beasts - AIO - 1K","query":"Divergence - Compendium of Beasts - AIO - 1K","sizeMb":163.66,"note":"Dragões, gigantes, trolls e autômatos retexturizados em alta definição 1K."},{"id":40,"bnetId":"764fe718-2f09-4e14-9950-c510aef11b9d","legacyId":4237141,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Fluffworks (Fluffy Animals) Quality 2K","query":"Fluffworks (Fluffy Animals) Quality 2K","sizeMb":160.4,"note":"Pelagem volumétrica 3D real em lobos, ursos, cavalos e sabrecats nível Nolvus PC!"},{"id":41,"bnetId":"248a7ee0-b71c-4a90-b2d5-557501003ea5","legacyId":4329497,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Embers XD V 3.2.8 (1K) - Lux Orbis Edition","query":"Embers XD V 3.2.8 (1K) - Lux Orbis Edition","sizeMb":56.44,"note":"Brasas, fogueiras, forjas e tochas incandescentes 3D calibradas p/ Lux Orbis."},{"id":42,"bnetId":"892f943a-aaf2-4323-8cca-b0ded4016a1d","legacyId":4320119,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"VAE2 - Visual Animated  Enchants 2-023","query":"VAE2 - Visual Animated  Enchants 2-023","sizeMb":9.41,"note":"Partículas modernas e brilho arcano nas armas encantadas."},{"id":43,"bnetId":"1a32bed2-577a-4e6b-b36e-df939b1397f7","legacyId":4187379,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"Pandorable Mega Pack","query":"Pandorable Mega Pack","sizeMb":859.31,"note":"Mega-pacote (859 MB): centenas de NPCs masculinos e femininos esculpidos em alta definição!"},{"id":44,"bnetId":"a479bf14-bd34-48cc-aff6-cb7b768fa429","legacyId":4244883,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"RS Children Optimized","query":"RS Children Optimized","sizeMb":29.42,"note":"Rostos realistas p/ crianças do jogo base."},{"id":45,"bnetId":"b85ca6d7-a9bc-45ec-a6b1-f2e022f0f228","legacyId":4238237,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"Bella Beauty AND THE BEASTS Bundle","query":"Bella Beauty AND THE BEASTS Bundle","sizeMb":107.01,"note":"Carregado abaixo do Pandorable p/ unificar pele, olhos reflexivos e feras sem Dark Face Bug!"},{"id":46,"bnetId":"a0b75c6a-1c54-4dba-8fcd-14d5e0576132","legacyId":4337459,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"Subsurface Scattering Shaders for Skins","query":"Subsurface Scattering Shaders for Skins","sizeMb":0.04,"note":"Espalhamento sub-superficial de luz na pele sob o sol do DAWN v2 + DVLaSS."},{"id":47,"bnetId":"44797002-072b-43d6-919b-7f512e591de4","legacyId":4318966,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"Comprehensive First Person Animation Overhaul - CFPAO","query":"Comprehensive First Person Animation Overhaul - CFPAO","sizeMb":0.81,"note":"Animações modernas de 1ª pessoa para armas e magias (acima do XP32)."},{"id":48,"bnetId":"61ea861e-8a0c-48e7-a189-4ab827d5818b","legacyId":4271284,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"XP32 Maximum Skeleton Special Extended Plus","query":"XP32 Maximum Skeleton Special Extended Plus","sizeMb":1.63,"note":"Esqueleto completo para armas nas costas, cajados e animações modernas."},{"id":49,"bnetId":"8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5","legacyId":4169053,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"360 Walk and Run Standalone","query":"360 Walk and Run Standalone","sizeMb":0.75,"note":"Movimento cinematográfico 360° voltado para a câmera — OBRIGATÓRIO ACIMA do Verolevi (#50)!"},{"id":50,"bnetId":"a2ca2c40-ffab-4c55-b6c2-ac8e428903c1","legacyId":4285766,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"Verolevi Animations AiO","query":"Verolevi Animations AiO","sizeMb":7.4,"note":"Animações fluidas Goetia (mago) + Leviathan II + Vanargand com regeneração natural intacta!"},{"id":51,"bnetId":"20c24db7-c1bf-49b9-a42f-9c519e379b1f","legacyId":2970997,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"VioLens - A Killmove Mod SE [XB1]","query":"VioLens - A Killmove Mod SE [XB1]","sizeMb":1.25,"note":"Controle de killmoves cinematográficos (ative Player Killmove Immunity = ON no livro!)."},{"id":52,"bnetId":"91a34e6a-f189-40ee-813f-841e0b8eca23","legacyId":null,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Wildlands Renewal - DCE Version (Grass Only)","query":"Wildlands Renewal - DCE Version (Grass Only)","sizeMb":241.17,"note":"ESL (autor de NotWL): grama silvestre mais viva de 2026 + barrancos revestidos c/ trepadeiras 3D via #25 High Quality Ivy!"},{"id":53,"bnetId":"e27f9eeb-1273-477c-a4f8-d157dc9edaf2","legacyId":null,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Wildlands Renewal - Green Tundra Patch","query":"Wildlands Renewal - Green Tundra Patch","sizeMb":0.004,"note":"ESL (colado abaixo do #52): transforma a tundra de Whiterun em verde vivo alinhado ao #69 Green Tundra LOD!"},{"id":54,"bnetId":"01132b5b-c389-4706-ba70-cfaeb5991934","legacyId":4011845,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Landscape Fixes For Grass Mods","query":"Landscape Fixes For Grass Mods","sizeMb":7.81,"note":"OBRIGATÓRIO abaixo do Wildlands Renewal (#52/#53) p/ impedir grama nascendo em estradas e degraus!"},{"id":55,"bnetId":"4781fe76-09e9-4103-bbc0-d47bd3a0636b","legacyId":4147709,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Cathedral Plants and Mushrooms 2k","query":"Cathedral Plants and Mushrooms 2k","sizeMb":96.98,"note":"Flores silvestres coletáveis de alquimia, lavandas e cogumelos vibrantes em 2K!"},{"id":56,"bnetId":"ffb09c5f-9df8-45c9-82ab-4fb0d6a659de","legacyId":4282550,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Draco's 3D Plants & Shrubs (2k-2k)","query":"Draco's 3D Plants & Shrubs (2k-2k)","sizeMb":36.67,"note":"Arbustos e plantas em malha 3D high-poly 2K/2K complementando a grama viva."},{"id":57,"bnetId":"9a6af37b-cb38-4ddc-b5f8-cb7ddea9cba3","legacyId":4353919,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Fabled Forests of Mythic Proportions 1K","query":"Fabled Forests of Mythic Proportions 1K","sizeMb":91.79,"note":"Escala Mítica 1K (91,8 MB): florestas colossais estilo Senhor dos Anéis c/ malhas leves e LODs otimizados no Series S!"},{"id":58,"bnetId":"1cb4c5c8-5d50-4e66-a3b0-e0607fe09ac6","legacyId":4186064,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Alpine Forest of Whiterun Valley XB1","query":"Alpine Forest of Whiterun Valley XB1","sizeMb":1.01,"note":"Fecha o vale de Whiterun em floresta alpina densa herdando automaticamente as árvores míticas leves do #57!"},{"id":59,"bnetId":"7bc79410-960f-4844-8a25-5ade0ab6d0e9","legacyId":4243144,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"The Great Cities, Towns, and Villages Bundle","query":"The Great Cities, Towns, and Villages Bundle","sizeMb":47.89,"note":"Reconstrói Winterhold, Falkreath, Dawnstar, Morthal, Dragon Bridge, Rorikstead e +6 vilas como fortalezas épicas!"},{"id":60,"bnetId":"6f90cb1e-f00d-4490-8c9f-aedb752b11a1","legacyId":4059215,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"JK's Skyrim - All in One by jkrojmal & Teabag86","query":"JK's Skyrim - All in One by jkrojmal & Teabag86","sizeMb":11.91,"note":"Reforma externa completa de todas as grandes capitais de Skyrim (sem peso extra de JK's Interiors!)."},{"id":61,"bnetId":"20319fab-ef0c-46f1-b228-72d925a06f0c","legacyId":4247819,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"The Great Cities, Towns, and Villages Bundles / JK's Skyrim AIO Patch","query":"The Great Cities, Towns, and Villages Bundles / JK's Skyrim AIO Patch","sizeMb":1.45,"note":"Integra perfeitamente The Great Cities (#59) com JK's Skyrim (#60)."},{"id":62,"bnetId":"ce5d06bc-a37b-4bca-94f7-16f1273449ff","legacyId":4176401,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Fortified Whiterun","query":"Fortified Whiterun","sizeMb":17.06,"note":"Ergue muralhas medievais altas c/ ameias, torres de vigia, portões rastrilhos e passarelas em Whiterun!"},{"id":63,"bnetId":"bb537194-3fea-4b3d-b019-1eac0f999232","legacyId":null,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Capital Whiterun Expansion with Fixes - No Planks","query":"Capital Whiterun Expansion with Fixes - No Planks","sizeMb":27.78,"note":"Expande Whiterun com novos distritos murados, praças, lojas e vida de grande capital medieval!"},{"id":64,"bnetId":"70b62127-cf25-4b16-9cee-bedf2c3567ed","legacyId":4177549,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Fortified Whiterun - JK’s Skyrim Patch","query":"Fortified Whiterun - JK’s Skyrim Patch","sizeMb":0.01,"note":"Patch oficial entre Fortified Whiterun (#62) e JK's Skyrim (#60)."},{"id":65,"bnetId":"767fa253-a705-45f4-b117-b324a8cc1afe","legacyId":4321077,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"FYX - Fortified Whiterun Consistency Patch","query":"FYX - Fortified Whiterun Consistency Patch","sizeMb":0.91,"note":"Aplica as malhas 3D e arquitetura de Whiterun nas torres do Fortified Whiterun (#62)."},{"id":66,"bnetId":"5789c8a0-1bc5-470b-9086-8719eeab19f0","legacyId":null,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Capital Whiterun Expansion - Fortified Whiterun Patch","query":"Capital Whiterun Expansion - Fortified Whiterun Patch","sizeMb":0.05,"note":"Patch oficial entre Capital Whiterun Expansion (#63) e Fortified Whiterun (#62)."},{"id":67,"bnetId":"adfc2d2e-b1a2-49bd-b68a-a19e69d400aa","legacyId":4220849,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Trees In Cities for JK's Skyrim","query":"Trees In Cities for JK's Skyrim","sizeMb":0.09,"note":"Adiciona árvores majestosas dentro de Whiterun, Solitude, Windhelm, Riften e Markarth!"},{"id":68,"bnetId":"736fcb09-316d-40f1-9182-702afc17140a","legacyId":4273311,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"SRP LODs  (Medium Resolution)","query":"SRP LODs  (Medium Resolution)","sizeMb":462.96,"note":"LODs distantes das cidades, torres e ruínas alinhados com as texturas do SRP 1K512 (#26–#27)."},{"id":69,"bnetId":"41f6cc87-078f-4e43-88a2-f4f13d975ee6","legacyId":null,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Green Tundra LOD","query":"Green Tundra LOD","sizeMb":8.75,"note":"Horizonte distante verde vibrante no vale de Whiterun em sintonia exata c/ Wildlands Green Tundra (#53) + Fantasia!"},{"id":70,"bnetId":"8d625ecb-0a7f-4a96-b5d1-333ac1fe757a","legacyId":4242394,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Picta Series - Improved Sky Meshes","query":"Picta Series - Improved Sky Meshes","sizeMb":0.98,"note":"Substitui 162 malhas puras do céu corrigindo a linha dura do horizonte e nuvens (ACIMA do DAWN v2!)."},{"id":71,"bnetId":"edd90cb6-3150-4956-9d80-fd89bcb8efab","legacyId":4302401,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"DAWN: Dramatic Atmospheres, Weathers, & Nature","query":"DAWN: Dramatic Atmospheres, Weathers, & Nature","sizeMb":146.42,"note":"O melhor clima do Xbox (146 MB): raios solares volumétricos, cores vibrantes, neblina épica e áudio natural 3D!"},{"id":72,"bnetId":"5844cccc-cb57-4029-9fd7-8f8a3df11e12","legacyId":null,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"DVLaSS - Dynamic Volumetric Lighting and Sun Shadows","query":"DVLaSS - Dynamic Volumetric Lighting and Sun Shadows","sizeMb":5.16,"note":"ESL: ajusta o ângulo dos raios solares/sombras frame a frame e bloqueia sol através de montanhas (0 conflito WTHR c/ DAWN!)."},{"id":73,"bnetId":"6bb7baf6-63dc-4ab8-b14c-598decd0154b","legacyId":4241988,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Volumetric Mists- Mainland and Solstheim (Performance version)","query":"Volumetric Mists- Mainland and Solstheim (Performance version)","sizeMb":1.97,"note":"Neblinas volumétricas de vales e montanhas estilo ENB (Performance, zero conflito WTHR c/ DAWN!)."},{"id":74,"bnetId":"d3e6bef1-7eb7-4fc7-abb3-a4c82fc78f1a","legacyId":4171704,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"R.A.S.S. (Shaders and Effects)","query":"R.A.S.S. (Shaders and Effects)","sizeMb":25.54,"note":"v3.2: hálito no frio, neve nos ombros, brilho molhado e gotas na lente (configurável via livro no inventário!)."},{"id":75,"bnetId":"ad96197d-21cf-40a3-b1aa-c689400833f4","legacyId":4318909,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"DAWN Waters w/ Natural Waterfalls","query":"DAWN Waters w/ Natural Waterfalls","sizeMb":14.69,"note":"Água física cristalina, espuma de corredeiras e cachoeiras naturais integradas ao DAWN v2."},{"id":76,"bnetId":"3d0e7f09-120c-4a73-89e8-4c838f12cdd0","legacyId":null,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Via v 2.2 - Plugin","query":"Lux Via v 2.2 - Plugin","sizeMb":0.78,"note":"Pontes medievais, santuários e lanternas nas estradas florestadas (pareado c/ Master #06)."},{"id":77,"bnetId":"d627ca87-efb4-4db3-84ca-282db9ce65b7","legacyId":null,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Orbis v 4.5 - Plugin","query":"Lux Orbis v 4.5 - Plugin","sizeMb":24.47,"note":"Iluminação externa quente de tochas, braseiros e vitrais nas muralhas medievais à noite."},{"id":78,"bnetId":"9cd85311-2507-4d29-9fe2-568a03e039f4","legacyId":4250877,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Orbis / JK's Skyrim AIO Patch","query":"Lux Orbis / JK's Skyrim AIO Patch","sizeMb":0.25,"note":"Sincroniza as luzes externas do Lux Orbis com JK's Skyrim (#60)."},{"id":79,"bnetId":"aae5792a-3d12-43cd-b107-4c6390fd6101","legacyId":4253383,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Orbis / The Great Cities, Towns, and Villages Bundle Patch","query":"Lux Orbis / The Great Cities, Towns, and Villages Bundle Patch","sizeMb":0.09,"note":"Sincroniza as luzes externas do Lux Orbis com as fortalezas do The Great Cities (#59)."},{"id":80,"bnetId":"49146818-60db-4fa0-bb27-b62cf0c6df04","legacyId":null,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Window Shadows RT - Updated (Standalone)","query":"Window Shadows RT - Updated (Standalone)","sizeMb":9.6,"note":"147 feixes volumétricos reais pelas janelas internas (OBRIGATÓRIO ACIMA do #81 Luminosity e #82 RLO!)."},{"id":81,"bnetId":"4f04e813-b710-49f2-a028-2130dd8cec4a","legacyId":null,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Luminosity Lighting Overhaul v 4.2","query":"Luminosity Lighting Overhaul v 4.2","sizeMb":0.24,"note":"Paleta interna medieval quente e nítida (240 KB), substituindo Lux v7.1 com fração da VRAM!"},{"id":82,"bnetId":"86f28d72-7fcc-4d45-bc16-0a24fbc73342","legacyId":4222759,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"RLO Interiors - No Light Source Changes","query":"RLO Interiors - No Light Source Changes","sizeMb":0.09,"note":"Contraste dramático de sombras internas (90 KB — OBRIGATÓRIO abaixo do #81 Luminosity!)."},{"id":83,"bnetId":"55767f0d-28c0-44cb-bd3f-070d86f007b4","legacyId":2995967,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Modern Brawl Bug Fix [XB1]","query":"Modern Brawl Bug Fix [XB1]","sizeMb":0.02,"note":"Corrige bug de hostilidade no treino com Vilkas e duelos de taverna com efeitos mágicos ativos!"},{"id":84,"bnetId":"1cdc270e-930f-4c83-a5d2-977b03b04e40","legacyId":3049177,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"[XB1] Insignificant Object Remover","query":"[XB1] Insignificant Object Remover","sizeMb":0.0014,"note":"Limpa seixos e detritos invisíveis da VRAM sem cortar a densidade da grama Wildlands Renewal!"},{"id":85,"bnetId":"d408e0b7-b136-44d3-9566-8c5e7d213a9d","legacyId":4240482,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Debug Menu","query":"Debug Menu","sizeMb":0.59,"note":"Menu de depuração no controle Xbox para inspeção, atributos e teleporte seguro (MoveTo)."},{"id":86,"bnetId":"39c6a829-bfca-4af7-9588-3745e23d6e9c","legacyId":3010376,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Cheat Room (XB1)","query":"Cheat Room (XB1)","sizeMb":1.25,"note":"Isolado no rodapé (#86) p/ nunca deslocar IDs acima! Sala segura c/ armaduras, XP/Perks e Cheat Teleport estável."},{"id":87,"bnetId":"07b6749e-71f1-4c60-8a2b-f9e77d888b3c","legacyId":4319624,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Alternate Perspective - Alternate Start","query":"Alternate Perspective - Alternate Start","sizeMb":4.93,"note":"Último da lista (#87)! Inicia New Game em 5s na sala segura gerando muralhas, floresta mítica e grama viva limpas."}]},"xb1_fat":{"key":"xb1_fat","label":"Xbox One Fat / S","shortLabel":"Xbox One Fat (5 GB)","badge":"V2.6.0 • Xbox One Fat (5 GB)","editionTitle":"Edição Clássica Estável, Magos Grandiosos & Cinema (Anti-Crash DDR3)","subtitle":"1080p @ 30 FPS Estáveis • 61 Mods • 3,77 GiB / 5,00 GB (~1,23 GiB livres)","capGb":5,"capLabel":"5,0 GB","primary":"#22c55e","primaryFg":"#052e16","searchPlaceholder":"Buscar #16 SMIM Against God, #19 SRP 1k512, #42 Skoglendi, #46 Happy Little Trees, #47 Spaghetti...","filterAllLabel":"Todos os 61 itens (Xbox One Fat — 5 GB Anti-Crash DDR3)","bannerTitle":"Perfil Ativo: Xbox One Fat / S (Teto 5,00 GB • ~5,0 GB RAM DDR3 • CPU Jaguar 1.75 GHz)","bannerDesc":"61 Creations auditadas (3,77 GiB usados • ~1,23 GiB livres): preserva 100% da alma medieval, Pacote Magos Grandiosos completo, SRP 1k512, Simply Realistic + Facções 1K, Verolevi + 360°, DAWN v2 + DVLaSS + Window Shadows RT + Luminosity + RLO — substituindo apenas os gargalos de RAM/CPU por A SMIM Against God, Tamrielic 1K Green, Skoglendi + Less Grass 60, Happy Little Trees Larger e Spaghetti's Cidades (zero CTD em Whiterun/Windhelm!).","cleanInstallSpaceTip":"ATENÇÃO XBOX ONE FAT (5,0 GB): limpar o Espaço Reservado antes de começar elimina 100% do \"Ghost Space\" oculto! Com 3,77 GiB totais sobram ~1,23 GiB livres (quase 2× o maior arquivo de 686 MB) — se quiser segurança extra no download, use a Aba 2 (Por Tamanho) e baixe os 4 maiores primeiro!","cleanInstallOrderRules":"(1) #39 360 Walk and Run sempre ACIMA de #40 Verolevi; (2) #43 Less Grass 60 Version OBRIGATÓRIO logo abaixo de #42 Skoglendi (e acima de #44 Landscape Fixes) p/ cravar 30 FPS; (3) #49 Picta ACIMA de #50 DAWN v2; (4) #54 Window Shadows RT ACIMA de #55 Luminosity → #56 RLO Interiors.","calibTitle":"Calibração In-Game — Xbox One Fat (\"Cinema 1080p @ 30 FPS Cravados & Anti-Crash\")","calibIntro":"Após montar os 61 mods em Modo Offline e iniciar New Game no Xbox One Fat / S, aplique estes ajustes pensados para fluidez de 30 FPS:","calibSteps":[{"key":"x_c1","title":"1. Configurações do Skyrim — Desligar Auto-Saves Pesados (Vital no Fat!)","desc":"Em Configurações → Jogabilidade do Skyrim: DESATIVE \"Save on Travel\", \"Save on Wait\" e \"Save on Rest\" (faça saves manuais rápidos!). Isso evita picos de escrita no HD mecânico e reduz drasticamente crashes após horas de jogo!"},{"key":"x_c2","title":"2. DMH Busty Skeevers — Câmera Over-the-Shoulder 30 FPS-Safe","desc":"Em 3rd Person Skeever: Side = +25, Height = +5, Adaptive Skeever = ON. Em Display Skeever: FOV = 85, DOF = OFF (economiza GPU de 2013!), Softening = 0.10, Shadow Fix = ON e Snow Fix = Mode 2."},{"key":"x_c3","title":"3. Cathedral Meditation — Poder Nativo do DAWN v2","desc":"Em Magias → Poderes → Cathedral Meditation: WorldView → \"Vivid\" (1x) + \"Warm\" (1x) para realçar o verde da tundra Tamrielic/Skoglendi e os raios solares."},{"key":"x_c4","title":"4. Display Enhancements — Contraste de Cinema sem Peso de GPU","desc":"Ative Preset 28 (1x); em Cinematic: Contrast +1, Saturation +1 e Sunlight Scale +1 (deixe Bloom e Eye Adaptation padrão para manter 30 FPS estáveis)."},{"key":"x_c5","title":"5. VioLens — Combate Justo sem Insta-Kill","desc":"Abra o livro VioLens no inventário e ative \"Player Killmove Immunity = ON\" para evitar mortes instantâneas por animação inimiga."}],"mods":[{"id":1,"bnetId":"fe05e888-47cb-445d-a070-bb3aa5765c99","legacyId":2947658,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Unofficial Skyrim Special Edition Patch [USSEP]","query":"Unofficial Skyrim Special Edition Patch [USSEP]","sizeMb":288.54,"note":"Correções essenciais de engine/quests (SE Padrão 1.6+ sem AE pago — base obrigatória)."},{"id":2,"bnetId":"d32b3566-b46e-48c7-82c8-3deaa1edd4e9","legacyId":4326928,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Simple Workaround Framework","query":"Simple Workaround Framework","sizeMb":2.14,"note":"Framework base leve p/ armaduras 1K SWF, Odin, Cajados e equipamentos visíveis."},{"id":3,"bnetId":"05c3dd40-b12f-4414-abb8-d389928ba2fc","legacyId":4343041,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Realistic Equipment - SE Edition","query":"Realistic Equipment - SE Edition","sizeMb":11.46,"note":"Exibe espadas duplas, machados e cajados nas costas/cintura (SE Edition)."},{"id":4,"bnetId":"ac3ffcd0-2943-47f3-b365-e6fd1b980cc9","legacyId":4344623,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Reforging to the Masses (Weapon Expansion) - SWF Edition","query":"Reforging to the Masses (Weapon Expansion) - SWF Edition","sizeMb":51.88,"note":"Distribui +300 armas medievais históricas (alabardas, lanças, montantes) sem pesar no FPS!"},{"id":5,"bnetId":"2e7b2cec-c841-4b3f-8682-1ac93ce328d4","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Kittytails VFX AIO","query":"Kittytails VFX AIO","sizeMb":2.79,"note":"Plugin .esl topo fixo: efeitos visuais modernos de fogo, gelo, raios e magia (ultra-leve 2,8 MB)!"},{"id":6,"bnetId":"29b8495b-6f70-4130-afd8-fea999034f81","legacyId":4281182,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento","name":"Nordic SkyHUD","query":"Nordic SkyHUD","sizeMb":0.47,"note":"HUD minimalista nórdica pura (zero conflito .swf c/ menu Creations)."},{"id":7,"bnetId":"91a5022a-9a0b-41a5-b253-4027d200b071","legacyId":null,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento","name":"Dialogue Interface ReShaped","query":"Dialogue Interface ReShaped","sizeMb":0.06,"note":"ESL: caixa de diálogos minimalista de cinema no canto da tela (100% compatível c/ Nordic SkyHUD)."},{"id":8,"bnetId":"2d5ff0fe-249d-49f1-9aa5-60043ee44762","legacyId":null,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento","name":"Kontrol - Updated","query":"Kontrol - Updated","sizeMb":0.0034,"note":"8 atalhos rápidos no controle Xbox via LB + D-Pad/Botões."},{"id":9,"bnetId":"25f42b49-82ad-4218-a2e0-9a6d4e93f5a7","legacyId":4231363,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento","name":"DMH Busty Skeevers","query":"DMH Busty Skeevers","sizeMb":0.29,"note":"Câmera Over-the-Shoulder (Side +25, Adaptive ON), Shadow Fix e Snow Fix (no Xbox One Fat deixe DOF OFF p/ 30 FPS cravados!)."},{"id":10,"bnetId":"bb5077d5-39f6-46b7-8497-28cdbf7ae038","legacyId":3304897,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento","name":"Display Enhancements (XB1)","query":"Display Enhancements (XB1)","sizeMb":0.69,"note":"Preset 28 + Sunlight Scale +1 p/ contraste cinematográfico sem perda de desempenho."},{"id":11,"bnetId":"d9cb9a1c-4b5f-4f73-9505-987aa4f0930d","legacyId":4269547,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Audio SFX Overhaul","query":"Audio SFX Overhaul","sizeMb":129.82,"note":"Reverberação física realista de lâminas, armaduras, vento e cavernas (custo quase zero de VRAM!)."},{"id":12,"bnetId":"78e76572-9397-4715-84af-24d41f16ce39","legacyId":4354541,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Odin - Skyrim Magic Overhaul (SWF Edition)","query":"Odin - Skyrim Magic Overhaul (SWF Edition)","sizeMb":33.9,"note":"SWF: mesma reforma completa de magias do Series S, 100% leve na CPU do Xbox One Fat!"},{"id":13,"bnetId":"1948d031-5664-49ef-9dce-8c3cea57e223","legacyId":4351878,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"KittyTail Spells AiO","query":"KittyTail Spells AiO","sizeMb":55,"note":"Mesma coletânea cinematográfica de magias estelares, tempestade, fogo e sombras!"},{"id":14,"bnetId":"19023dc4-1a9a-46f8-83ed-c90e4e877488","legacyId":4298654,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Strange Runes Lite","query":"Strange Runes Lite","sizeMb":22.79,"note":"Círculos rúnicos brilhantes nas mãos ao preparar magias (versão Lite VRAM-safe)."},{"id":15,"bnetId":"ab0077a0-0736-4f3c-95e8-253aa62cdad5","legacyId":4269994,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Praedy's Staves AiO 1k (Default Version)","query":"Praedy's Staves AiO 1k (Default Version)","sizeMb":64.59,"note":"ESL: cajados esculpidos em 3D 1K com gemas e runas luminosas!"},{"id":16,"bnetId":"db22edc7-d952-4fcb-bfeb-e5c69f697f26","legacyId":4298176,"zone":"Zona 4 — Geometria 3D & Clutter DDR3-Safe (512/1K)","name":"A SMIM Against God","query":"A SMIM Against God","sizeMb":181.82,"note":"ADAPTADO XB1 FAT (182 MB): SMIM completo otimizado 1K/512 — substitui 650 MB de Super SMIM + HPP preservando memória DDR3!"},{"id":17,"bnetId":"7e36138e-9e43-4ed5-803e-d0037f6979d5","legacyId":4331941,"zone":"Zona 4 — Geometria 3D & Clutter DDR3-Safe (512/1K)","name":"Skytone - Myriad of Miscellanea - Performance","query":"Skytone - Myriad of Miscellanea - Performance","sizeMb":74.79,"note":"TXTEC Performance (74,8 MB): mobília, baús, louças e objetos nítidos em 1K/512!"},{"id":18,"bnetId":"f9ccd915-2485-41e2-9644-8792c34ce0dd","legacyId":null,"zone":"Zona 4 — Geometria 3D & Clutter DDR3-Safe (512/1K)","name":"High Quality Ivy Replacer 1k - Variation 1","query":"High Quality Ivy Replacer 1k - Variation 1","sizeMb":9.81,"note":"Heras 3D em muralhas medievais (apenas 9,8 MB e impacto mínimo na GPU!)."},{"id":19,"bnetId":"df9d597d-49cb-427f-8ae9-fe0056740d2b","legacyId":4281565,"zone":"Zona 5 — Arquitetura Medieval 1K512 & Terreno Verde 1K (DDR3-Safe)","name":"SRP Architecture & DLCs 1k512","query":"SRP Architecture & DLCs 1k512","sizeMb":686.11,"note":"MESMA ARQUITETURA DO SERIES S (686 MB BC7): todas as cidades, castelos e DLCs em Skurkbro v4 1K/512 seguro p/ 5 GB!"},{"id":20,"bnetId":"6d864d08-be0a-4b69-a75d-3f28267771a2","legacyId":4280723,"zone":"Zona 5 — Arquitetura Medieval 1K512 & Terreno Verde 1K (DDR3-Safe)","name":"SRP Dungeons 1k512","query":"SRP Dungeons 1k512","sizeMb":321.62,"note":"ADAPTADO XB1 FAT (322 MB): versão 1k512 das ruínas/cavernas SRP (-155 MB e metade da VRAM DDR3 nas dungeons!)."},{"id":21,"bnetId":"a93d90ec-5c9f-4b3e-ab3b-fbcb7bf97b24","legacyId":4194826,"zone":"Zona 5 — Arquitetura Medieval 1K512 & Terreno Verde 1K (DDR3-Safe)","name":"Tamrielic Textures 1 - Landscapes (1K-1K)","query":"Tamrielic Textures 1 - Landscapes (1K-1K)","sizeMb":170.14,"note":"ADAPTADO XB1 FAT (170 MB): terrenos ultra-nítidos em 1K-1K economizando 355 MB vs. Fantasia Landscapes!"},{"id":22,"bnetId":"44c50052-9f94-4bfa-b38a-81b54311e257","legacyId":4194832,"zone":"Zona 5 — Arquitetura Medieval 1K512 & Terreno Verde 1K (DDR3-Safe)","name":"Tamrielic Textures 1 - Landscapes (Green Option)","query":"Tamrielic Textures 1 - Landscapes (Green Option)","sizeMb":41.05,"note":"Tundra verde viva para o Tamrielic Textures (#21) — casa perfeitamente com #42 Skoglendi e #48 Green Tundra LOD!"},{"id":23,"bnetId":"2144a6f4-b525-4a0c-9ef2-e41208d06225","legacyId":4150681,"zone":"Zona 5 — Arquitetura Medieval 1K512 & Terreno Verde 1K (DDR3-Safe)","name":"Blended Roads Redone","query":"Blended Roads Redone","sizeMb":21.8,"note":"Pedras de calçamento medieval em relevo 3D nas estradas."},{"id":24,"bnetId":"c04aef31-2293-443f-911f-618775057684","legacyId":4150670,"zone":"Zona 5 — Arquitetura Medieval 1K512 & Terreno Verde 1K (DDR3-Safe)","name":"Hyperborean Snow","query":"Hyperborean Snow","sizeMb":20.05,"note":"Textura de neve cristalina leve e limpa."},{"id":25,"bnetId":"79b1ab4b-9277-4e55-9bef-b5bcd7b1d3a2","legacyId":4235981,"zone":"Zona 5 — Arquitetura Medieval 1K512 & Terreno Verde 1K (DDR3-Safe)","name":"Simplicity of Snow","query":"Simplicity of Snow","sizeMb":19.73,"note":"Shader dinâmico de neve realista sob telhados e muralhas."},{"id":26,"bnetId":"a1e07386-4418-427d-8995-86e062ab3f94","legacyId":4307232,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"Skytone - Cubemaps","query":"Skytone - Cubemaps","sizeMb":0.86,"note":"ADAPTADO XB1 FAT (0,86 MB!): reflexos metálicos realistas nas armaduras economizando 100 MB vs. CubeMaps HD!"},{"id":27,"bnetId":"4f64358b-a5df-4790-bac1-4ac33cf114da","legacyId":4313632,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"Simply Realistic Armors & Weapons","query":"Simply Realistic Armors & Weapons","sizeMb":676.68,"note":"MESMA BASE MEDIEVAL DO SERIES S: 100% das armaduras/armas nível 1 ao 80 remodeladas em estética histórica com ícones 3D!"},{"id":28,"bnetId":"fe6889b5-8edd-4305-9f0e-69c10e13b20d","legacyId":null,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"New Legion 1k (SWF)","query":"New Legion 1k (SWF)","sizeMb":68.1,"note":"ADAPTADO XB1 FAT (68 MB): mesma Legião Imperial NordWarUA em 1K puro para não pesar na RAM DDR3!"},{"id":29,"bnetId":"63809571-d451-466e-aac9-6a1615557afe","legacyId":null,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"Unplayable Faction Armors 1k (SWF)","query":"Unplayable Faction Armors 1k (SWF)","sizeMb":102.15,"note":"ADAPTADO XB1 FAT (102 MB): mesmas facções (Vigilantes, Mão de Prata, Alik'r) em 1K puro (-103 MB vs. 2K)!"},{"id":30,"bnetId":"a900cbe9-89de-49b4-9e13-35a263fafbc6","legacyId":4219858,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"Opulent Outfits 1K Mage Robe Overhaul","query":"Opulent Outfits 1K Mage Robe Overhaul","sizeMb":101.87,"note":"Vestes luxuosas exclusivas dos magos e Colégio de Winterhold em 1K puro!"},{"id":31,"bnetId":"2815fe8a-1a3e-47d1-8712-f13fe97b404d","legacyId":4316242,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"Divergence - Compendium of Beasts - AIO - 1K","query":"Divergence - Compendium of Beasts - AIO - 1K","sizeMb":163.66,"note":"Dragões, gigantes, trolls e animais em 1K (sem Fluffworks 2K p/ não derrubar GPU do Xbox One Fat!)."},{"id":32,"bnetId":"934d8139-d478-4abe-b423-8ac9d61736b5","legacyId":4033212,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"Divine Embers HD by mindflux","query":"Divine Embers HD by mindflux","sizeMb":23.17,"note":"ADAPTADO XB1 FAT (23 MB): brasas e fogueiras 3D sem depender de Lux Orbis (economiza 240 MB da suíte Lux externa!)."},{"id":33,"bnetId":"892f943a-aaf2-4323-8cca-b0ded4016a1d","legacyId":4320119,"zone":"Zona 6 — Armaduras Medievais 1K, Vestes de Mago 1K, Feras 1K & Fogo Leve","name":"VAE2 - Visual Animated  Enchants 2-023","query":"VAE2 - Visual Animated  Enchants 2-023","sizeMb":9.41,"note":"Partículas modernas e brilho arcano nas armas encantadas."},{"id":34,"bnetId":"a479bf14-bd34-48cc-aff6-cb7b768fa429","legacyId":4244883,"zone":"Zona 7 — NPCs Bonitos & Pele SSS (Economia de 859 MB p/ Teto de 5 GB)","name":"RS Children Optimized","query":"RS Children Optimized","sizeMb":29.42,"note":"Rostos realistas p/ crianças do jogo base (leve, apenas 29 MB)."},{"id":35,"bnetId":"b85ca6d7-a9bc-45ec-a6b1-f2e022f0f228","legacyId":4238237,"zone":"Zona 7 — NPCs Bonitos & Pele SSS (Economia de 859 MB p/ Teto de 5 GB)","name":"Bella Beauty AND THE BEASTS Bundle","query":"Bella Beauty AND THE BEASTS Bundle","sizeMb":107.01,"note":"Melhora 100% dos NPCs (rostos, peles, olhos e feras) em 107 MB — evita o peso de 859 MB do Pandorable no teto de 5 GB!"},{"id":36,"bnetId":"a0b75c6a-1c54-4dba-8fcd-14d5e0576132","legacyId":4337459,"zone":"Zona 7 — NPCs Bonitos & Pele SSS (Economia de 859 MB p/ Teto de 5 GB)","name":"Subsurface Scattering Shaders for Skins","query":"Subsurface Scattering Shaders for Skins","sizeMb":0.04,"note":"Espalhamento sub-superficial de luz na pele sob o sol do DAWN v2 + DVLaSS."},{"id":37,"bnetId":"44797002-072b-43d6-919b-7f512e591de4","legacyId":4318966,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"Comprehensive First Person Animation Overhaul - CFPAO","query":"Comprehensive First Person Animation Overhaul - CFPAO","sizeMb":0.81,"note":"Animações modernas de 1ª pessoa para armas e magias (acima do XP32)."},{"id":38,"bnetId":"61ea861e-8a0c-48e7-a189-4ab827d5818b","legacyId":4271284,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"XP32 Maximum Skeleton Special Extended Plus","query":"XP32 Maximum Skeleton Special Extended Plus","sizeMb":1.63,"note":"Esqueleto completo p/ armas nas costas, cajados e animações modernas."},{"id":39,"bnetId":"8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5","legacyId":4169053,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"360 Walk and Run Standalone","query":"360 Walk and Run Standalone","sizeMb":0.75,"note":"Movimento cinematográfico 360° voltado para a câmera — OBRIGATÓRIO ACIMA do Verolevi (#40)!"},{"id":40,"bnetId":"a2ca2c40-ffab-4c55-b6c2-ac8e428903c1","legacyId":4285766,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"Verolevi Animations AiO","query":"Verolevi Animations AiO","sizeMb":7.4,"note":"Animações fluidas Goetia + Leviathan II + Vanargand (apenas 7,4 MB e zero scripts pesados na CPU Jaguar!)."},{"id":41,"bnetId":"20c24db7-c1bf-49b9-a42f-9c519e379b1f","legacyId":2970997,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"VioLens - A Killmove Mod SE [XB1]","query":"VioLens - A Killmove Mod SE [XB1]","sizeMb":1.25,"note":"Controle de killmoves (ative Player Killmove Immunity = ON no livro!)."},{"id":42,"bnetId":"9b085660-ba68-4140-bb62-3bedd571cca2","legacyId":4335752,"zone":"Zona 9 — Grama Verde Calibrada (30 FPS), Flora 1K & Árvores Grandes Leves","name":"Skoglendi - A Grass Mod (Green Tundra)","query":"Skoglendi - A Grass Mod (Green Tundra)","sizeMb":54.44,"note":"ADAPTADO XB1 FAT (54 MB • ESL): pasto verde vivo muito mais leve que Wildlands DCE na GPU 1.31 TFLOPS!"},{"id":43,"bnetId":"3a0b885e-b068-4bf9-80dd-ecddf878d5a4","legacyId":4057356,"zone":"Zona 9 — Grama Verde Calibrada (30 FPS), Flora 1K & Árvores Grandes Leves","name":"Less Grass 60 Version","query":"Less Grass 60 Version","sizeMb":0.0002,"note":"OBRIGATÓRIO logo abaixo de #42 Skoglendi no Xbox One Fat: calibra iMinGrassSize=60 cravando 30 FPS liso na tundra!"},{"id":44,"bnetId":"01132b5b-c389-4706-ba70-cfaeb5991934","legacyId":4011845,"zone":"Zona 9 — Grama Verde Calibrada (30 FPS), Flora 1K & Árvores Grandes Leves","name":"Landscape Fixes For Grass Mods","query":"Landscape Fixes For Grass Mods","sizeMb":7.81,"note":"OBRIGATÓRIO abaixo da grama (#42/#43) p/ impedir grama brotando em estradas e degraus!"},{"id":45,"bnetId":"2b032473-d1dd-42e7-9128-e7a89604d078","legacyId":4153358,"zone":"Zona 9 — Grama Verde Calibrada (30 FPS), Flora 1K & Árvores Grandes Leves","name":"Mari's Flora - All-in-One","query":"Mari's Flora - All-in-One","sizeMb":34.42,"note":"ADAPTADO XB1 FAT (34 MB): flores e plantas vibrantes em 1K (substitui 134 MB de Cathedral 2K + Draco 2K!)."},{"id":46,"bnetId":"8ee651c7-6aca-4da0-abff-1ee12243808c","legacyId":4301023,"zone":"Zona 9 — Grama Verde Calibrada (30 FPS), Flora 1K & Árvores Grandes Leves","name":"Happy Little Trees - Larger Trees","query":"Happy Little Trees - Larger Trees","sizeMb":56.34,"note":"ADAPTADO XB1 FAT (56 MB): árvores altas e majestosas mantendo 100% a contagem vanilla (ZERO travamento de CPU em Whiterun/Falkreath!)."},{"id":47,"bnetId":"060bbe7b-e9cb-4166-9a6c-49214ed13258","legacyId":4317058,"zone":"Zona 10 — Cidades Medievais Estáveis (Zero CTD) & Horizonte Verde","name":"Spaghetti's AIO / Capitals and Towns of Skyrim / Trees in Cities","query":"Spaghetti's AIO / Capitals and Towns of Skyrim / Trees in Cities","sizeMb":4.15,"note":"ADAPTADO XB1 FAT (4,2 MB!): revitaliza TODAS as capitais, cidades e vilas + adiciona árvores nas cidades com 0 CTD em Whiterun/Windhelm!"},{"id":48,"bnetId":"41f6cc87-078f-4e43-88a2-f4f13d975ee6","legacyId":null,"zone":"Zona 10 — Cidades Medievais Estáveis (Zero CTD) & Horizonte Verde","name":"Green Tundra LOD","query":"Green Tundra LOD","sizeMb":8.75,"note":"Horizonte distante verde vibrante alinhado ao #22 Tamrielic Green + #42 Skoglendi Green Tundra!"},{"id":49,"bnetId":"8d625ecb-0a7f-4a96-b5d1-333ac1fe757a","legacyId":4242394,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Água & Lanternas","name":"Picta Series - Improved Sky Meshes","query":"Picta Series - Improved Sky Meshes","sizeMb":0.98,"note":"Substitui 162 malhas puras do céu corrigindo emenda no horizonte (ACIMA do #50 DAWN v2!)."},{"id":50,"bnetId":"edd90cb6-3150-4956-9d80-fd89bcb8efab","legacyId":4302401,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Água & Lanternas","name":"DAWN: Dramatic Atmospheres, Weathers, & Nature","query":"DAWN: Dramatic Atmospheres, Weathers, & Nature","sizeMb":146.42,"note":"MESMO CLIMA DO SERIES S (146 MB): raios solares épicos, cores vivas e áudio 3D natural otimizado p/ Xbox!"},{"id":51,"bnetId":"5844cccc-cb57-4029-9fd7-8f8a3df11e12","legacyId":null,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Água & Lanternas","name":"DVLaSS - Dynamic Volumetric Lighting and Sun Shadows","query":"DVLaSS - Dynamic Volumetric Lighting and Sun Shadows","sizeMb":5.16,"note":"ESL: sombras solares dinâmicas + bloqueio de sol através de montanhas (0 conflito WTHR c/ DAWN!)."},{"id":52,"bnetId":"ad96197d-21cf-40a3-b1aa-c689400833f4","legacyId":4318909,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Água & Lanternas","name":"DAWN Waters w/ Natural Waterfalls","query":"DAWN Waters w/ Natural Waterfalls","sizeMb":14.69,"note":"Água física cristalina e cachoeiras naturais integradas ao DAWN v2 (apenas 14,7 MB)."},{"id":53,"bnetId":"3cc29f01-1428-4e99-84a9-6d37149ea7b9","legacyId":3007037,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Água & Lanternas","name":"Lanterns of Skyrim - Special Edition [XB1]","query":"Lanterns of Skyrim - Special Edition [XB1]","sizeMb":0.39,"note":"ADAPTADO XB1 FAT (390 KB!): lanternas medievais nas estradas substituindo os 240 MB pesados de Lux Via/Orbis!"},{"id":54,"bnetId":"49146818-60db-4fa0-bb27-b62cf0c6df04","legacyId":null,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"Window Shadows RT - Updated (Standalone)","query":"Window Shadows RT - Updated (Standalone)","sizeMb":9.6,"note":"147 feixes volumétricos reais pelas janelas internas (OBRIGATÓRIO ACIMA de #55 Luminosity e #56 RLO!)."},{"id":55,"bnetId":"4f04e813-b710-49f2-a028-2130dd8cec4a","legacyId":null,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"Luminosity Lighting Overhaul v 4.2","query":"Luminosity Lighting Overhaul v 4.2","sizeMb":0.24,"note":"Paleta interna medieval quente e nítida (240 KB, custo mínimo de VRAM!)."},{"id":56,"bnetId":"86f28d72-7fcc-4d45-bc16-0a24fbc73342","legacyId":4222759,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"RLO Interiors - No Light Source Changes","query":"RLO Interiors - No Light Source Changes","sizeMb":0.09,"note":"Contraste de sombras internas refinado (90 KB — OBRIGATÓRIO abaixo do #55 Luminosity!)."},{"id":57,"bnetId":"55767f0d-28c0-44cb-bd3f-070d86f007b4","legacyId":2995967,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"Modern Brawl Bug Fix [XB1]","query":"Modern Brawl Bug Fix [XB1]","sizeMb":0.02,"note":"Corrige bug de hostilidade no treino com Vilkas e duelos de taverna com efeitos mágicos ativos!"},{"id":58,"bnetId":"1cdc270e-930f-4c83-a5d2-977b03b04e40","legacyId":3049177,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"[XB1] Insignificant Object Remover","query":"[XB1] Insignificant Object Remover","sizeMb":0.0014,"note":"VITAL NO XBOX ONE FAT: remove seixos, algas e detritos invisíveis liberando RAM DDR3 e FPS!"},{"id":59,"bnetId":"d408e0b7-b136-44d3-9566-8c5e7d213a9d","legacyId":4240482,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"Debug Menu","query":"Debug Menu","sizeMb":0.59,"note":"Menu de depuração no controle Xbox para inspeção, atributos e teleporte seguro (MoveTo)."},{"id":60,"bnetId":"39c6a829-bfca-4af7-9588-3745e23d6e9c","legacyId":3010376,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"Cheat Room (XB1)","query":"Cheat Room (XB1)","sizeMb":1.25,"note":"Isolado no rodapé (#60) p/ nunca deslocar IDs acima! Sala segura c/ armaduras, XP/Perks e Cheat Teleport."},{"id":61,"bnetId":"07b6749e-71f1-4c60-8a2b-f9e77d888b3c","legacyId":4319624,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Proteção DDR3 & Start","name":"Alternate Perspective - Alternate Start","query":"Alternate Perspective - Alternate Start","sizeMb":4.93,"note":"Último da lista (#61)! Inicia New Game em 5s na sala segura gerando tudo 100% limpo no Xbox One Fat."}]}};
 
-    var MODS = [
-      {"id":1,"bnetId":"fe05e888-47cb-445d-a070-bb3aa5765c99","legacyId":2947658,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Unofficial Skyrim Special Edition Patch [USSEP]","query":"Unofficial Skyrim Special Edition Patch [USSEP]","sizeMb":288.54,"note":"Correções essenciais de engine/quests (compatível c/ SE Padrão 1.6+ sem AE pago)."},
-      {"id":2,"bnetId":"d32b3566-b46e-48c7-82c8-3deaa1edd4e9","legacyId":4326928,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Simple Workaround Framework","query":"Simple Workaround Framework","sizeMb":2.14,"note":"Framework base obrigatório p/ armaduras SWF, Odin, Cajados e equipamentos visíveis."},
-      {"id":3,"bnetId":"05c3dd40-b12f-4414-abb8-d389928ba2fc","legacyId":4343041,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Realistic Equipment - SE Edition","query":"Realistic Equipment - SE Edition","sizeMb":11.46,"note":"Exibe espadas duplas, machados e cajados na cintura/costas (SE Edition)."},
-      {"id":4,"bnetId":"ac3ffcd0-2943-47f3-b365-e6fd1b980cc9","legacyId":4344623,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Reforging to the Masses (Weapon Expansion) - SWF Edition","query":"Reforging to the Masses (Weapon Expansion) - SWF Edition","sizeMb":51.88,"note":"Master ESM que distribui +300 armas medievais históricas (alabardas, lanças, montantes) no mundo!"},
-      {"id":5,"bnetId":"8a16bdda-8f83-4f36-840f-c0bffbaca677","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Lux Resources v 2.2 (17102025)","query":"Lux Resources v 2.2 (17102025)","sizeMb":169.86,"note":"Recursos base de lanternas, malhas e feixes para Lux Via e Lux Orbis."},
-      {"id":6,"bnetId":"3152322e-2b4b-4367-ac73-eceaf3766b5f","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Lux Via v 2.2 - Master File","query":"Lux Via v 2.2 - Master File","sizeMb":45.88,"note":"Master file de estradas, pontes e marcos iluminados (FatalIllusion)."},
-      {"id":7,"bnetId":"4f7b6905-47f8-4c7a-a5d5-39026c6339a7","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Lux Orbis v 4.5 - Master File","query":"Lux Orbis v 4.5 - Master File","sizeMb":0.16,"note":"Master file de iluminação externa das cidades e vilas."},
-      {"id":8,"bnetId":"2e7b2cec-c841-4b3f-8682-1ac93ce328d4","legacyId":null,"zone":"Zona 1 — Master Files, Arsenal Base & VFX Mágico (Topo Fixo)","name":"Kittytails VFX AIO","query":"Kittytails VFX AIO","sizeMb":2.79,"note":"NOVO V2.5 (.esl topo fixo): efeitos visuais modernos de fogo, gelo, raios e partículas arcanas!"},
-      {"id":9,"bnetId":"29b8495b-6f70-4130-afd8-fea999034f81","legacyId":4281182,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Nordic SkyHUD","query":"Nordic SkyHUD","sizeMb":0.47,"note":"HUD minimalista nórdica pura (zero conflito .swf c/ menu Creations)."},
-      {"id":10,"bnetId":"91a5022a-9a0b-41a5-b253-4027d200b071","legacyId":null,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Dialogue Interface ReShaped","query":"Dialogue Interface ReShaped","sizeMb":0.06,"note":"NOVO V2.5 (ESL): interface de diálogos minimalista no canto da tela estilo cinema (100% compatível c/ Nordic SkyHUD)."},
-      {"id":11,"bnetId":"2d5ff0fe-249d-49f1-9aa5-60043ee44762","legacyId":null,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Kontrol - Updated","query":"Kontrol - Updated","sizeMb":0.0034,"note":"8 atalhos rápidos via LB + D-Pad/Botões no controle Xbox."},
-      {"id":12,"bnetId":"25f42b49-82ad-4218-a2e0-9a6d4e93f5a7","legacyId":4231363,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"DMH Busty Skeevers","query":"DMH Busty Skeevers","sizeMb":0.29,"note":"Câmera Over-the-Shoulder (Side +25, Adaptive ON), DOF 0.20, FOV 90, anti-serrilhado e Shadow/Snow Fix."},
-      {"id":13,"bnetId":"bb5077d5-39f6-46b7-8497-28cdbf7ae038","legacyId":3304897,"zone":"Zona 2 — HUD Segura, Diálogo Cinema, Câmera & Pós-Processamento ENB","name":"Display Enhancements (XB1)","query":"Display Enhancements (XB1)","sizeMb":0.69,"note":"Preset 28 + Sunlight Scale p/ simular ENB cinematográfico sobre o DAWN v2."},
-      {"id":14,"bnetId":"d9cb9a1c-4b5f-4f73-9505-987aa4f0930d","legacyId":4269547,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Audio SFX Overhaul","query":"Audio SFX Overhaul","sizeMb":129.82,"note":"Reverberação física realista de lâminas, armaduras pesadas, vento, chuva e cavernas."},
-      {"id":15,"bnetId":"78e76572-9397-4715-84af-24d41f16ce39","legacyId":4354541,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Odin - Skyrim Magic Overhaul (SWF Edition)","query":"Odin - Skyrim Magic Overhaul (SWF Edition)","sizeMb":33.9,"note":"NOVO V2.5 (SWF): reforma completa das escolas de magia com feitiços equilibrados e distribuição via SWF."},
-      {"id":16,"bnetId":"1948d031-5664-49ef-9dce-8c3cea57e223","legacyId":4351878,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"KittyTail Spells AiO","query":"KittyTail Spells AiO","sizeMb":55,"note":"NOVO V2.5: coletânea épica de magias cinematográficas (estrela, tempestade, fogo abissal e sombras)."},
-      {"id":17,"bnetId":"19023dc4-1a9a-46f8-83ed-c90e4e877488","legacyId":4298654,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Strange Runes Lite","query":"Strange Runes Lite","sizeMb":22.79,"note":"NOVO V2.5: círculos rúnicos brilhantes girando nas mãos ao preparar magias (versão Lite VRAM-safe)."},
-      {"id":18,"bnetId":"ab0077a0-0736-4f3c-95e8-253aa62cdad5","legacyId":4269994,"zone":"Zona 3 — Áudio Acústico Next-Gen & Pacote Magos Grandiosos","name":"Praedy's Staves AiO 1k (Default Version)","query":"Praedy's Staves AiO 1k (Default Version)","sizeMb":64.59,"note":"NOVO V2.5 (ESL): todos os cajados do jogo remodelados em 3D 1K com gemas e runas luminosas!"},
-      {"id":19,"bnetId":"87294b6e-6e9d-410c-91ed-6bb9fccac15e","legacyId":4285638,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Super Smim'd 1k","query":"Super Smim'd 1k","sizeMb":502.65,"note":"SMIM completo em 1K BC7 moderno + pontes/treliças 3D de Whiterun (metade da VRAM do SMIM legado!)."},
-      {"id":20,"bnetId":"48f7c830-d51d-4e34-910f-80a9166cbcce","legacyId":4243083,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"LucidAPs' High Poly Project (v5.x) - 1K (with Fixes)","query":"LucidAPs' High Poly Project (v5.x) - 1K (with Fixes)","sizeMb":142.54,"note":"Malhas ultra-3D do HPP v5.x em 1K BC7: elimina pico de VRAM em cidades densas e no Cheat Room!"},
-      {"id":21,"bnetId":"7e36138e-9e43-4ed5-803e-d0037f6979d5","legacyId":4331941,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Skytone - Myriad of Miscellanea - Performance","query":"Skytone - Myriad of Miscellanea - Performance","sizeMb":74.79,"note":"NOVO V2.5 (TXTEC): substitui Skyland Bits & Bobs (797 MB) por 74,8 MB ultra-nítidos em 1K/512 de mobília e objetos!"},
-      {"id":22,"bnetId":"e70def02-08fc-4b14-ae1e-e49826063691","legacyId":4321263,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"FYX AIO - Mesh Improvements","query":"FYX AIO - Mesh Improvements","sizeMb":27.05,"note":"Converte torres, paliçadas, rampas, poços e telhados retos em geometria 3D esculpida."},
-      {"id":23,"bnetId":"f47c9a66-4160-458c-a9a4-cc5108e474cb","legacyId":null,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Nordic Stonewalls Terraces (Style1, Nordic)- 2K","query":"Nordic Stonewalls Terraces (Style1, Nordic)- 2K","sizeMb":16.86,"note":"Substitui muros baixos chapados por rochas 3D individuais empilhadas em 2K (mindflux)."},
-      {"id":24,"bnetId":"97fa1d34-4f4c-4e90-ba33-eb5d81e5f6b9","legacyId":null,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"Nordic Farmhouse Stonewall - 2k1k","query":"Nordic Farmhouse Stonewall - 2k1k","sizeMb":4.48,"note":"Muros rurais de vilarejos remodelados pedra por pedra em 3D 2K/1K (mindflux)."},
-      {"id":25,"bnetId":"f9ccd915-2485-41e2-9644-8792c34ce0dd","legacyId":null,"zone":"Zona 4 — Geometria 3D Anti-Chapada & Clutter VRAM-Safe","name":"High Quality Ivy Replacer 1k - Variation 1","query":"High Quality Ivy Replacer 1k - Variation 1","sizeMb":9.81,"note":"Heras 3D em paredes medievais — OBRIGATÓRIO manter acima da Zona 9 para os barrancos do Wildlands Renewal DCE!"},
-      {"id":26,"bnetId":"df9d597d-49cb-427f-8ae9-fe0056740d2b","legacyId":4281565,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"SRP Architecture & DLCs 1k512","query":"SRP Architecture & DLCs 1k512","sizeMb":686.11,"note":"NOVO V2.5 (686 MB): substitui 3,73 GB de arquitetura 2K mantendo 100% da nitidez Skurkbro v4 em cidades/DLCs sem estourar 8 GB!"},
-      {"id":27,"bnetId":"36a20bde-06f5-421d-8c35-eade6ae490de","legacyId":4281562,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"SRP Dungeons 1k","query":"SRP Dungeons 1k","sizeMb":476.49,"note":"Ruínas Nórdicas, Dwemer, Cavernas, Minas e Apocrypha com relevo profundo Skurkbro 1K."},
-      {"id":28,"bnetId":"e18692d5-d32b-4ae2-9701-b887527c4abf","legacyId":null,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Whiterun Doors and Gate 2K by todor0v","query":"Whiterun Doors and Gate 2K by todor0v","sizeMb":28.79,"note":"Portões e portas medievais de Whiterun em 2K com ferragens 3D e reflexo metálico."},
-      {"id":29,"bnetId":"09ec0e22-d218-4f5b-8790-1469a2ba3137","legacyId":null,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Skyking Fantasia Landscapes","query":"Skyking Fantasia Landscapes","sizeMb":525.27,"note":"Terrenos vibrantes, musgo verde vivo, rochas nítidas, pontes e estradas em harmonia c/ Wildlands Renewal!"},
-      {"id":30,"bnetId":"4e411d00-d5d6-4212-a9b2-366984105cc3","legacyId":null,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"ERM - Enhanced Rocks and Mountains","query":"ERM - Enhanced Rocks and Mountains","sizeMb":13.11,"note":"Aumenta a poligonagem 3D das montanhas e penhascos."},
-      {"id":31,"bnetId":"2144a6f4-b525-4a0c-9ef2-e41208d06225","legacyId":4150681,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Blended Roads Redone","query":"Blended Roads Redone","sizeMb":21.8,"note":"Pedras de calçamento medieval em alto-relevo 3D nas estradas."},
-      {"id":32,"bnetId":"c04aef31-2293-443f-911f-618775057684","legacyId":4150670,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Hyperborean Snow","query":"Hyperborean Snow","sizeMb":20.05,"note":"Textura de neve cristalina de alta definição."},
-      {"id":33,"bnetId":"79b1ab4b-9277-4e55-9bef-b5bcd7b1d3a2","legacyId":4235981,"zone":"Zona 5 — Arquitetura Medieval 1K512 VRAM-Safe & Terreno Vibrante","name":"Simplicity of Snow","query":"Simplicity of Snow","sizeMb":19.73,"note":"Shader dinâmico de neve realista sob telhados e muralhas."},
-      {"id":34,"bnetId":"c50337a2-215d-4e33-9792-f10dd2aa0901","legacyId":4228043,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Optimized Quality CubeMaps - HD Cube Maps","query":"Optimized Quality CubeMaps - HD Cube Maps","sizeMb":100.49,"note":"CubeMaps HD de PC: faz o aço polido das armaduras e lâminas refletir a luz com realismo metálico!"},
-      {"id":35,"bnetId":"4f64358b-a5df-4790-bac1-4ac33cf114da","legacyId":4313632,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Simply Realistic Armors & Weapons","query":"Simply Realistic Armors & Weapons","sizeMb":676.68,"note":"Base Medieval Unificada do nível 1 ao 80 (Ferro, Aço, Guardas, Orc, Élfica, Vidro, Daédrica, Dragão + Armas Billyro c/ ícones 3D consistentes)."},
-      {"id":36,"bnetId":"61f19279-a197-441d-b331-9f70d4d98d39","legacyId":null,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"New Legion 2k (SWF)","query":"New Legion 2k (SWF)","sizeMb":111.68,"note":"NordWarUA 2K: Legião Imperial inteira com armaduras pesadas históricas em 2K!"},
-      {"id":37,"bnetId":"e43b23d2-cb7c-489f-b235-c9005244bbc5","legacyId":null,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Unplayable Faction Armors SSE 2k SWF","query":"Unplayable Faction Armors SSE 2k SWF","sizeMb":204.86,"note":"NordWarUA 2K: Vigilantes de Stendarr, Mão de Prata e Alik'r com sets medievais exclusivos em 2K!"},
-      {"id":38,"bnetId":"a900cbe9-89de-49b4-9e13-35a263fafbc6","legacyId":4219858,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Opulent Outfits 1K Mage Robe Overhaul","query":"Opulent Outfits 1K Mage Robe Overhaul","sizeMb":101.87,"note":"NOVO V2.5: túnicas e vestes luxuosas exclusivas dos magos e Colégio de Winterhold em 1K puro VRAM-safe!"},
-      {"id":39,"bnetId":"2815fe8a-1a3e-47d1-8712-f13fe97b404d","legacyId":4316242,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Divergence - Compendium of Beasts - AIO - 1K","query":"Divergence - Compendium of Beasts - AIO - 1K","sizeMb":163.66,"note":"Dragões, gigantes, trolls e autômatos retexturizados em alta definição 1K."},
-      {"id":40,"bnetId":"764fe718-2f09-4e14-9950-c510aef11b9d","legacyId":4237141,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Fluffworks (Fluffy Animals) Quality 2K","query":"Fluffworks (Fluffy Animals) Quality 2K","sizeMb":160.4,"note":"Pelagem volumétrica 3D real em lobos, ursos, cavalos e sabrecats nível Nolvus PC!"},
-      {"id":41,"bnetId":"248a7ee0-b71c-4a90-b2d5-557501003ea5","legacyId":4329497,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"Embers XD V 3.2.8 (1K) - Lux Orbis Edition","query":"Embers XD V 3.2.8 (1K) - Lux Orbis Edition","sizeMb":56.44,"note":"Brasas, fogueiras, forjas e tochas incandescentes 3D calibradas p/ Lux Orbis."},
-      {"id":42,"bnetId":"892f943a-aaf2-4323-8cca-b0ded4016a1d","legacyId":4320119,"zone":"Zona 6 — Armaduras Medievais, Vestes de Mago 1K, Pelagem 3D & Fogo","name":"VAE2 - Visual Animated  Enchants 2-023","query":"VAE2 - Visual Animated  Enchants 2-023","sizeMb":9.41,"note":"Partículas modernas e brilho arcano nas armas encantadas."},
-      {"id":43,"bnetId":"1a32bed2-577a-4e6b-b36e-df939b1397f7","legacyId":4187379,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"Pandorable Mega Pack","query":"Pandorable Mega Pack","sizeMb":859.31,"note":"Mega-pacote (859 MB): centenas de NPCs masculinos e femininos esculpidos em alta definição!"},
-      {"id":44,"bnetId":"a479bf14-bd34-48cc-aff6-cb7b768fa429","legacyId":4244883,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"RS Children Optimized","query":"RS Children Optimized","sizeMb":29.42,"note":"Rostos realistas p/ crianças do jogo base."},
-      {"id":45,"bnetId":"b85ca6d7-a9bc-45ec-a6b1-f2e022f0f228","legacyId":4238237,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"Bella Beauty AND THE BEASTS Bundle","query":"Bella Beauty AND THE BEASTS Bundle","sizeMb":107.01,"note":"Carregado abaixo do Pandorable p/ unificar pele, olhos reflexivos e feras sem Dark Face Bug!"},
-      {"id":46,"bnetId":"a0b75c6a-1c54-4dba-8fcd-14d5e0576132","legacyId":4337459,"zone":"Zona 7 — NPCs High-Poly Nível PC (Pandorable Mega Pack) & Pele SSS","name":"Subsurface Scattering Shaders for Skins","query":"Subsurface Scattering Shaders for Skins","sizeMb":0.04,"note":"Espalhamento sub-superficial de luz na pele sob o sol do DAWN v2 + DVLaSS."},
-      {"id":47,"bnetId":"44797002-072b-43d6-919b-7f512e591de4","legacyId":4318966,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"Comprehensive First Person Animation Overhaul - CFPAO","query":"Comprehensive First Person Animation Overhaul - CFPAO","sizeMb":0.81,"note":"Animações modernas de 1ª pessoa para armas e magias (acima do XP32)."},
-      {"id":48,"bnetId":"61ea861e-8a0c-48e7-a189-4ab827d5818b","legacyId":4271284,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"XP32 Maximum Skeleton Special Extended Plus","query":"XP32 Maximum Skeleton Special Extended Plus","sizeMb":1.63,"note":"Esqueleto completo para armas nas costas, cajados e animações modernas."},
-      {"id":49,"bnetId":"8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5","legacyId":4169053,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"360 Walk and Run Standalone","query":"360 Walk and Run Standalone","sizeMb":0.75,"note":"NOVO V2.5: movimento cinematográfico 360° voltado para a câmera — OBRIGATÓRIO ACIMA do Verolevi (#50)!"},
-      {"id":50,"bnetId":"a2ca2c40-ffab-4c55-b6c2-ac8e428903c1","legacyId":4285766,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"Verolevi Animations AiO","query":"Verolevi Animations AiO","sizeMb":7.4,"note":"NOVO V2.5: substitui GDB com animações fluidas Goetia (mago) + Leviathan II + Vanargand sem zerar regeneração de vida/stamina/magia!"},
-      {"id":51,"bnetId":"20c24db7-c1bf-49b9-a42f-9c519e379b1f","legacyId":2970997,"zone":"Zona 8 — Esqueleto, Movimento 360° & Animações Verolevi","name":"VioLens - A Killmove Mod SE [XB1]","query":"VioLens - A Killmove Mod SE [XB1]","sizeMb":1.25,"note":"Controle de killmoves cinematográficos (dica: ative Player Killmove Immunity = ON no livro!)."},
-      {"id":52,"bnetId":"91a34e6a-f189-40ee-813f-841e0b8eca23","legacyId":null,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Wildlands Renewal - DCE Version (Grass Only)","query":"Wildlands Renewal - DCE Version (Grass Only)","sizeMb":241.17,"note":"NOVO V2.5 (ESL • autor de NotWL): grama silvestre mais viva de 2026 + barrancos revestidos c/ trepadeiras 3D via #25 High Quality Ivy!"},
-      {"id":53,"bnetId":"e27f9eeb-1273-477c-a4f8-d157dc9edaf2","legacyId":null,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Wildlands Renewal - Green Tundra Patch","query":"Wildlands Renewal - Green Tundra Patch","sizeMb":0.004,"note":"NOVO V2.5 (ESL • colado abaixo do #52): transforma a tundra de Whiterun em verde vivo alinhado ao #69 Green Tundra LOD!"},
-      {"id":54,"bnetId":"01132b5b-c389-4706-ba70-cfaeb5991934","legacyId":4011845,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Landscape Fixes For Grass Mods","query":"Landscape Fixes For Grass Mods","sizeMb":7.81,"note":"OBRIGATÓRIO abaixo do Wildlands Renewal (#52/#53) p/ impedir grama nascendo em estradas e degraus!"},
-      {"id":55,"bnetId":"4781fe76-09e9-4103-bbc0-d47bd3a0636b","legacyId":4147709,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Cathedral Plants and Mushrooms 2k","query":"Cathedral Plants and Mushrooms 2k","sizeMb":96.98,"note":"Flores silvestres coletáveis de alquimia, lavandas e cogumelos vibrantes em 2K!"},
-      {"id":56,"bnetId":"ffb09c5f-9df8-45c9-82ab-4fb0d6a659de","legacyId":4282550,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Draco's 3D Plants & Shrubs (2k-2k)","query":"Draco's 3D Plants & Shrubs (2k-2k)","sizeMb":36.67,"note":"Arbustos e plantas em malha 3D high-poly 2K/2K complementando a grama viva."},
-      {"id":57,"bnetId":"9a6af37b-cb38-4ddc-b5f8-cb7ddea9cba3","legacyId":4353919,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Fabled Forests of Mythic Proportions 1K","query":"Fabled Forests of Mythic Proportions 1K","sizeMb":91.79,"note":"NOVO V2.5 (Escala Mítica 1K • 91,8 MB): florestas colossais estilo Senhor dos Anéis c/ malhas leves e LODs otimizados no Series S!"},
-      {"id":58,"bnetId":"1cb4c5c8-5d50-4e66-a3b0-e0607fe09ac6","legacyId":4186064,"zone":"Zona 9 — Grama Viva 2026 (Wildlands Renewal DCE) & Floresta Mítica","name":"Alpine Forest of Whiterun Valley XB1","query":"Alpine Forest of Whiterun Valley XB1","sizeMb":1.01,"note":"Fecha o vale de Whiterun em floresta alpina densa herdando automaticamente as árvores míticas leves do #57!"},
-      {"id":59,"bnetId":"7bc79410-960f-4844-8a25-5ade0ab6d0e9","legacyId":4243144,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"The Great Cities, Towns, and Villages Bundle","query":"The Great Cities, Towns, and Villages Bundle","sizeMb":47.89,"note":"Reconstrói Winterhold, Falkreath, Dawnstar, Morthal, Dragon Bridge, Rorikstead e +6 vilas como fortalezas épicas!"},
-      {"id":60,"bnetId":"6f90cb1e-f00d-4490-8c9f-aedb752b11a1","legacyId":4059215,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"JK's Skyrim - All in One by jkrojmal & Teabag86","query":"JK's Skyrim - All in One by jkrojmal & Teabag86","sizeMb":11.91,"note":"Reforma externa completa de todas as grandes capitais de Skyrim (sem peso extra de JK's Interiors!)."},
-      {"id":61,"bnetId":"20319fab-ef0c-46f1-b228-72d925a06f0c","legacyId":4247819,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"The Great Cities, Towns, and Villages Bundles / JK's Skyrim AIO Patch","query":"The Great Cities, Towns, and Villages Bundles / JK's Skyrim AIO Patch","sizeMb":1.45,"note":"Integra perfeitamente The Great Cities (#59) com JK's Skyrim (#60)."},
-      {"id":62,"bnetId":"ce5d06bc-a37b-4bca-94f7-16f1273449ff","legacyId":4176401,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Fortified Whiterun","query":"Fortified Whiterun","sizeMb":17.06,"note":"Ergue muralhas medievais altas c/ ameias, torres de vigia, portões rastrilhos e passarelas em Whiterun!"},
-      {"id":63,"bnetId":"bb537194-3fea-4b3d-b019-1eac0f999232","legacyId":null,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Capital Whiterun Expansion with Fixes - No Planks","query":"Capital Whiterun Expansion with Fixes - No Planks","sizeMb":27.78,"note":"Expande Whiterun com novos distritos murados, praças, lojas e vida de grande capital medieval!"},
-      {"id":64,"bnetId":"70b62127-cf25-4b16-9cee-bedf2c3567ed","legacyId":4177549,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Fortified Whiterun - JK’s Skyrim Patch","query":"Fortified Whiterun - JK’s Skyrim Patch","sizeMb":0.01,"note":"Patch oficial entre Fortified Whiterun (#62) e JK's Skyrim (#60)."},
-      {"id":65,"bnetId":"767fa253-a705-45f4-b117-b324a8cc1afe","legacyId":4321077,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"FYX - Fortified Whiterun Consistency Patch","query":"FYX - Fortified Whiterun Consistency Patch","sizeMb":0.91,"note":"Aplica as malhas 3D e arquitetura de Whiterun nas torres do Fortified Whiterun (#62)."},
-      {"id":66,"bnetId":"5789c8a0-1bc5-470b-9086-8719eeab19f0","legacyId":null,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Capital Whiterun Expansion - Fortified Whiterun Patch","query":"Capital Whiterun Expansion - Fortified Whiterun Patch","sizeMb":0.05,"note":"Patch oficial entre Capital Whiterun Expansion (#63) e Fortified Whiterun (#62)."},
-      {"id":67,"bnetId":"adfc2d2e-b1a2-49bd-b68a-a19e69d400aa","legacyId":4220849,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Trees In Cities for JK's Skyrim","query":"Trees In Cities for JK's Skyrim","sizeMb":0.09,"note":"Adiciona árvores majestosas dentro de Whiterun, Solitude, Windhelm, Riften e Markarth!"},
-      {"id":68,"bnetId":"736fcb09-316d-40f1-9182-702afc17140a","legacyId":4273311,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"SRP LODs  (Medium Resolution)","query":"SRP LODs  (Medium Resolution)","sizeMb":462.96,"note":"LODs distantes das cidades, torres e ruínas alinhados com as texturas do SRP 1K512 (#26–#27)."},
-      {"id":69,"bnetId":"41f6cc87-078f-4e43-88a2-f4f13d975ee6","legacyId":null,"zone":"Zona 10 — Cidades, Castelos & Cidadelas Medievais Grandiosas + LODs","name":"Green Tundra LOD","query":"Green Tundra LOD","sizeMb":8.75,"note":"Horizonte distante verde vibrante no vale de Whiterun em sintonia exata c/ Wildlands Green Tundra (#53) + Fantasia!"},
-      {"id":70,"bnetId":"8d625ecb-0a7f-4a96-b5d1-333ac1fe757a","legacyId":4242394,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Picta Series - Improved Sky Meshes","query":"Picta Series - Improved Sky Meshes","sizeMb":0.98,"note":"NOVO V2.5: substitui 162 malhas puras do céu corrigindo a linha dura do horizonte e nuvens (ACIMA do DAWN v2!)."},
-      {"id":71,"bnetId":"edd90cb6-3150-4956-9d80-fd89bcb8efab","legacyId":4302401,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"DAWN: Dramatic Atmospheres, Weathers, & Nature","query":"DAWN: Dramatic Atmospheres, Weathers, & Nature","sizeMb":146.42,"note":"O melhor clima do Xbox (146 MB): raios solares volumétricos, cores vibrantes, neblina épica e áudio natural 3D!"},
-      {"id":72,"bnetId":"5844cccc-cb57-4029-9fd7-8f8a3df11e12","legacyId":null,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"DVLaSS - Dynamic Volumetric Lighting and Sun Shadows","query":"DVLaSS - Dynamic Volumetric Lighting and Sun Shadows","sizeMb":5.16,"note":"NOVO V2.5 (ESL): ajusta o ângulo dos raios solares/sombras frame a frame e bloqueia sol através de montanhas (0 conflito WTHR c/ DAWN!)."},
-      {"id":73,"bnetId":"6bb7baf6-63dc-4ab8-b14c-598decd0154b","legacyId":4241988,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Volumetric Mists- Mainland and Solstheim (Performance version)","query":"Volumetric Mists- Mainland and Solstheim (Performance version)","sizeMb":1.97,"note":"NOVO V2.5: neblinas volumétricas de vales e montanhas estilo ENB (Performance, zero conflito WTHR c/ DAWN!)."},
-      {"id":74,"bnetId":"d3e6bef1-7eb7-4fc7-abb3-a4c82fc78f1a","legacyId":4171704,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"R.A.S.S. (Shaders and Effects)","query":"R.A.S.S. (Shaders and Effects)","sizeMb":25.54,"note":"NOVO V2.5 (v3.2): hálito no frio, neve nos ombros, brilho molhado e gotas na lente (configurável via livro no inventário!)."},
-      {"id":75,"bnetId":"ad96197d-21cf-40a3-b1aa-c689400833f4","legacyId":4318909,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"DAWN Waters w/ Natural Waterfalls","query":"DAWN Waters w/ Natural Waterfalls","sizeMb":14.69,"note":"Água física cristalina, espuma de corredeiras e cachoeiras naturais integradas ao DAWN v2."},
-      {"id":76,"bnetId":"3d0e7f09-120c-4a73-89e8-4c838f12cdd0","legacyId":null,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Via v 2.2 - Plugin","query":"Lux Via v 2.2 - Plugin","sizeMb":0.78,"note":"Pontes medievais, santuários e lanternas nas estradas florestadas (pareado c/ Master #06)."},
-      {"id":77,"bnetId":"d627ca87-efb4-4db3-84ca-282db9ce65b7","legacyId":null,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Orbis v 4.5 - Plugin","query":"Lux Orbis v 4.5 - Plugin","sizeMb":24.47,"note":"Iluminação externa quente de tochas, braseiros e vitrais nas muralhas medievais à noite."},
-      {"id":78,"bnetId":"9cd85311-2507-4d29-9fe2-568a03e039f4","legacyId":4250877,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Orbis / JK's Skyrim AIO Patch","query":"Lux Orbis / JK's Skyrim AIO Patch","sizeMb":0.25,"note":"Sincroniza as luzes externas do Lux Orbis com JK's Skyrim (#60)."},
-      {"id":79,"bnetId":"aae5792a-3d12-43cd-b107-4c6390fd6101","legacyId":4253383,"zone":"Zona 11 — Atmosfera Cinematográfica DAWN v2, DVLaSS, Névoa, Água & Luz Externa","name":"Lux Orbis / The Great Cities, Towns, and Villages Bundle Patch","query":"Lux Orbis / The Great Cities, Towns, and Villages Bundle Patch","sizeMb":0.09,"note":"Sincroniza as luzes externas do Lux Orbis com as fortalezas do The Great Cities (#59)."},
-      {"id":80,"bnetId":"49146818-60db-4fa0-bb27-b62cf0c6df04","legacyId":null,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Window Shadows RT - Updated (Standalone)","query":"Window Shadows RT - Updated (Standalone)","sizeMb":9.6,"note":"NOVO V2.5: 147 feixes volumétricos reais pelas janelas internas (OBRIGATÓRIO ACIMA do #81 Luminosity e #82 RLO!)."},
-      {"id":81,"bnetId":"4f04e813-b710-49f2-a028-2130dd8cec4a","legacyId":null,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Luminosity Lighting Overhaul v 4.2","query":"Luminosity Lighting Overhaul v 4.2","sizeMb":0.24,"note":"NOVO V2.5 (240 KB): paleta interna medieval quente e nítida, substituindo Lux v7.1 com fração da VRAM!"},
-      {"id":82,"bnetId":"86f28d72-7fcc-4d45-bc16-0a24fbc73342","legacyId":4222759,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"RLO Interiors - No Light Source Changes","query":"RLO Interiors - No Light Source Changes","sizeMb":0.09,"note":"NOVO V2.5 (90 KB): contraste dramático de sombras internas (OBRIGATÓRIO abaixo do #81 Luminosity!)."},
-      {"id":83,"bnetId":"55767f0d-28c0-44cb-bd3f-070d86f007b4","legacyId":2995967,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Modern Brawl Bug Fix [XB1]","query":"Modern Brawl Bug Fix [XB1]","sizeMb":0.02,"note":"NOVO V2.5: corrige bug de hostilidade no treino com Vilkas e duelos de taverna com efeitos mágicos ativos!"},
-      {"id":84,"bnetId":"1cdc270e-930f-4c83-a5d2-977b03b04e40","legacyId":3049177,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"[XB1] Insignificant Object Remover","query":"[XB1] Insignificant Object Remover","sizeMb":0.0014,"note":"NOVO V2.5: limpa seixos e detritos invisíveis da VRAM sem cortar a densidade da grama Wildlands Renewal!"},
-      {"id":85,"bnetId":"d408e0b7-b136-44d3-9566-8c5e7d213a9d","legacyId":4240482,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Debug Menu","query":"Debug Menu","sizeMb":0.59,"note":"NOVO V2.5 (Canivete Suíço): menu de depuração no controle Xbox para inspeção, atributos e teleporte seguro (MoveTo)."},
-      {"id":86,"bnetId":"39c6a829-bfca-4af7-9588-3745e23d6e9c","legacyId":3010376,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Cheat Room (XB1)","query":"Cheat Room (XB1)","sizeMb":1.25,"note":"Isolado no rodapé (#86) p/ nunca deslocar IDs acima! Sala segura c/ armaduras, XP/Perks e Cheat Teleport estável."},
-      {"id":87,"bnetId":"07b6749e-71f1-4c60-8a2b-f9e77d888b3c","legacyId":4319624,"zone":"Zona 12 — Iluminação Interna Cinema (WSRT + Luminosity + RLO), Estabilidade & Start","name":"Alternate Perspective - Alternate Start","query":"Alternate Perspective - Alternate Start","sizeMb":4.93,"note":"Último da lista (#87)! Inicia New Game em 5s na sala segura gerando muralhas, floresta mítica e grama viva limpas."}
-    ];
-
-    var CALIB_STEPS = [
-      { key: 'c1', title: '1. Limpar Espaço Reservado (15,0 GB) — Somente em Instalação do Zero', desc: 'Se estiver instalando do zero: Meus Jogos e Apps → Skyrim → Gerenciar Jogo → Dados Salvos → Espaço Reservado (15,0 GB) → Limpar. (Para ajustes incrementais, NÃO limpe!)' },
-      { key: 'c2', title: '2. Desligar Missing Creation Check + Download 1-Clique (7,16 GiB)', desc: 'Dentro de Creations → Options (☰), ative "Disable Missing Creation Check on Save" e clique em "Download all Creations in my Library" (~7,84 GiB livres — folga absurda!).' },
-      { key: 'c3', title: '3. SEGREDO ANTI-EMBARALHAMENTO: Ordene #01 → #87 em MODO OFFLINE + Quit + Hard Reset!', desc: 'Evite o botão "Save Load Order to Bethesda.net" (ele embaralha patches sozinho!). Com tudo baixado, feche o Skyrim, vá em Configurações do Xbox → Rede → Ficar Offline, ordene #01 a #87, dê Quit no Skyrim e segure o botão Xbox → Reiniciar Console para limpar o cache de shaders!' },
-      { key: 'c3b', title: '4. Iniciar via NEW GAME (ou Save de Backup em Interior)', desc: 'Em New Game, você nasce em 5s no quarto do Alternate Perspective com muralhas, florestas míticas, grama Wildlands Renewal DCE e Window Shadows RT 100% limpos. (Em save existente, carregue dentro de um interior e saia para Whiterun!)' },
-      { key: 'c4', title: '5. Configurar DMH Busty Skeevers (Câmera Cinema 35mm / Over-the-Shoulder)', desc: 'Abra o livro Busty Skeevers: em 3rd Person Skeever ajuste Side = +25, Height = +5 e Adaptive Skeever = ON (centraliza ao entrar em combate!). Em Display Skeever: FOV = 85–90, DOF = 0.20–0.25 (desfoque cinematográfico de fundo), Softening = 0.15, Shadow Fix = ON e Snow Fix = Mode 2.' },
-      { key: 'c5', title: '6. Configurar Cathedral Meditation (Poder nativo do DAWN v2)', desc: 'Em Magias → Poderes → Cathedral Meditation: escolha WorldView → "Vivid" (1x) + "Warm" (1x) para fantasia épica vibrante (ou "Natural" 1x se preferir tom cinematográfico mais sóbrio).' },
-      { key: 'c6', title: '7. Configurar Display Enhancements (Assinatura Cinema / ENB)', desc: 'Ative o Preset 28 (1x); depois em Cinematic: Contrast +1, Saturation +1 (ou +2 com a grama verde viva) e Sunlight Scale +2 — casa perfeitamente com os raios do DVLaSS!' },
-      { key: 'c7', title: '8. Configurar Livros R.A.S.S. & VioLens (Imersão + Combate Justo)', desc: 'No livro R.A.S.S. Options ajuste hálito frio, neve, brilho de chuva e gotas na câmera a gosto. No livro VioLens, ative "Player Killmove Immunity = ON" para nunca sofrer finalização instantânea injusta em combate!' }
-    ];
-
+    var currentConsole = 'series_s';
+    var MODS = PROFILES.series_s.mods;
     var currentTab = 'llo';
     var autoCheckWeb = true;
     var state = loadState();
@@ -516,9 +518,16 @@
     function loadState() {
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          return {
+            selectedConsole: parsed.selectedConsole || null,
+            mods: parsed.mods || {},
+            calib: parsed.calib || {}
+          };
+        }
       } catch (e) {}
-      return { mods: {}, calib: {} };
+      return { selectedConsole: null, mods: {}, calib: {} };
     }
 
     function saveState() {
@@ -526,6 +535,147 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
       updateStats();
+    }
+
+    function getActiveProfile() {
+      return PROFILES[currentConsole] || PROFILES.series_s;
+    }
+
+    function applyConsoleTheme(profile) {
+      try {
+        document.documentElement.style.setProperty('--primary', profile.primary);
+        document.documentElement.style.setProperty('--primary-foreground', profile.primaryFg);
+      } catch (e) {}
+    }
+
+    function openConsoleModal() {
+      var modal = document.getElementById('consoleSelectModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeConsoleModal() {
+      var modal = document.getElementById('consoleSelectModal');
+      if (modal) modal.classList.add('hidden');
+      if (!state.selectedConsole) {
+        state.selectedConsole = currentConsole;
+        saveState();
+      }
+    }
+
+    function toggleOtherConsole() {
+      selectConsole(currentConsole === 'series_s' ? 'xb1_fat' : 'series_s', false);
+    }
+
+    function selectConsole(key, fromModal) {
+      if (!PROFILES[key]) key = 'series_s';
+      currentConsole = key;
+      state.selectedConsole = key;
+      var profile = getActiveProfile();
+      MODS = profile.mods;
+      applyConsoleTheme(profile);
+      saveState();
+      refreshProfileUI();
+      if (fromModal) {
+        closeConsoleModal();
+        showToast('Modo ativo: ' + profile.label + ' (' + profile.mods.length + ' mods)');
+      } else {
+        showToast('Alternado para ' + profile.label + ' (' + profile.mods.length + ' mods)');
+      }
+    }
+
+    function refreshProfileUI() {
+      var p = getActiveProfile();
+      var totalMb = p.mods.reduce(function (a, m) { return a + m.sizeMb; }, 0);
+      var totalGib = (totalMb / 1024).toFixed(2).replace('.', ',');
+      var freeGib = (p.capGb - totalMb / 1024).toFixed(2).replace('.', ',');
+
+      var badge = document.getElementById('headerBadge');
+      if (badge) badge.textContent = p.badge;
+
+      var sub = document.getElementById('headerSubtitle');
+      if (sub) {
+        sub.innerHTML = escapeHtml(p.editionTitle) + ' (<code>' + escapeHtml(p.subtitle) + '</code>) • <a href="https://github.com/osiriscaio/Skyrim_Xbox_Series_S_loadorder" target="_blank" rel="noopener noreferrer" class="underline text-[var(--primary)]">Repositório GitHub ↗</a>';
+      }
+
+      var bS = document.getElementById('btnConsoleSeriesS');
+      var b1 = document.getElementById('btnConsoleXb1Fat');
+      if (bS && b1) {
+        if (currentConsole === 'series_s') {
+          bS.className = 'touch-target px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold border-0 transition-all duration-200 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+          b1.className = 'touch-target px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold border-0 transition-all duration-200 cursor-pointer bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        } else {
+          b1.className = 'touch-target px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold border-0 transition-all duration-200 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+          bS.className = 'touch-target px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold border-0 transition-all duration-200 cursor-pointer bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        }
+      }
+
+      var tabLlo = document.getElementById('tab-llo');
+      if (tabLlo) tabLlo.textContent = '1. Ordem LLO2 (#01→#' + p.mods.length + ')';
+
+      var bannerTitle = document.getElementById('profileBannerTitle');
+      var bannerDesc = document.getElementById('profileBannerDesc');
+      var quickSwitch = document.getElementById('btnQuickSwitchConsole');
+      if (bannerTitle) bannerTitle.textContent = p.bannerTitle;
+      if (bannerDesc) bannerDesc.textContent = p.bannerDesc;
+      if (quickSwitch) {
+        quickSwitch.textContent = currentConsole === 'series_s'
+          ? 'Ir p/ Xbox One Fat (5 GB) ⇄'
+          : 'Voltar p/ Series S (15 GB) ⇄';
+      }
+
+      var search = document.getElementById('searchInput');
+      if (search) search.setAttribute('placeholder', p.searchPlaceholder);
+      var optAll = document.getElementById('optFilterAll');
+      if (optAll) optAll.textContent = p.filterAllLabel;
+
+      // Tab 3 — Clean Install Texts
+      var ciTitle = document.getElementById('cleanInstallTitle');
+      var ciDesc = document.getElementById('cleanInstallDesc');
+      if (ciTitle) ciTitle.textContent = 'Do Zero ao Skyrim Pronto — ' + p.label + ' (' + p.mods.length + ' Mods • ' + totalGib + ' GiB / ' + p.capLabel + ')';
+      if (ciDesc) ciDesc.textContent = 'Siga os 4 passos na ordem abaixo para limpar a conta na Bethesda.net, inscrever automaticamente os ' + p.mods.length + ' mods verificados do ' + p.label + ', baixar tudo de uma vez e montar seu Load Order blindado em Modo Offline.';
+
+      var s2t = document.getElementById('step2CardTitle');
+      var s2d = document.getElementById('step2CardDesc');
+      var s3t = document.getElementById('step3CardTitle');
+      var s3d = document.getElementById('step3CardDesc');
+      var s4t = document.getElementById('step4CardTitle');
+      var s4d = document.getElementById('step4CardDesc');
+      if (s2t) s2t.textContent = 'Smart-Sync (' + p.mods.length + ' Mods)';
+      if (s2d) s2d.textContent = 'No mesmo Console (F12), cole o script do Passo 2 para inscrever os ' + p.mods.length + ' UUIDs auditados do ' + p.label + ' e confirmar ' + p.mods.length + '/' + p.mods.length + ' no servidor.';
+      if (s3t) s3t.textContent = 'Limpar ' + p.capLabel + ' & Baixar Tudo';
+      if (s3d) s3d.textContent = 'Limpe o Espaço Reservado (' + p.capLabel + '), ative Disable Missing Creation Check e clique em "Download all Creations in my Library" (' + totalGib + ' GiB c/ ~' + freeGib + ' GiB livres!).';
+      if (s4t) s4t.textContent = 'Ordenar #01 → #' + p.mods.length;
+      if (s4d) s4d.textContent = 'Feche o jogo, coloque o Xbox em Modo Offline, ordene de #01 a #' + p.mods.length + ', dê Quit, Reinicie o Console e clique em New Game!';
+
+      var s2b = document.getElementById('step2Badge');
+      var s2st = document.getElementById('step2ScriptTitle');
+      var s2sd = document.getElementById('step2ScriptDesc');
+      var btnCopy = document.getElementById('btnCopyScript');
+      if (s2b) s2b.textContent = 'PASSO 2 — AUTOPILOT SMART-SYNC (' + p.label.toUpperCase() + ')';
+      if (s2st) s2st.textContent = 'Inscrever os ' + p.mods.length + ' Mods do ' + p.label + ' + Auditoria ' + p.mods.length + '/' + p.mods.length + ' (~20s)';
+      if (s2sd) s2sd.innerHTML = '1. Logado em <a href="https://creations.bethesda.net/en/skyrim/library" target="_blank" rel="noopener noreferrer" class="underline text-[var(--primary)]">creations.bethesda.net/en/skyrim/library</a>, cole este script no Console (<code>F12</code>) e aperte <code>Enter</code>.<br/>2. Ele poda qualquer sobra fora da lista do <strong>' + escapeHtml(p.label) + '</strong>, inscreve todos os <strong>' + p.mods.length + ' pacotes (' + totalGib + ' GiB)</strong> e confirma <strong>' + p.mods.length + '/' + p.mods.length + '</strong>! <em>(Sem PC? Use o botão "Abrir Próximo Pendente" no topo para adicionar pelo celular.)</em>';
+      if (btnCopy) btnCopy.textContent = 'Copiar Passo 2 (' + p.mods.length + ' Mods ' + p.shortLabel + ')';
+
+      var xCap = document.getElementById('xboxCapText');
+      var xAdv = document.getElementById('xboxSpaceAdvice');
+      var xOrd = document.getElementById('xboxOrderRules');
+      if (xCap) xCap.textContent = p.capLabel;
+      if (xAdv) xAdv.textContent = p.cleanInstallSpaceTip;
+      if (xOrd) xOrd.innerHTML = '<strong>Regras Críticas de Ordem (' + escapeHtml(p.label) + '):</strong> ' + escapeHtml(p.cleanInstallOrderRules);
+
+      // Tab 4 — Calibration Texts
+      var cTitle = document.getElementById('calibTitle');
+      var cIntro = document.getElementById('calibIntro');
+      if (cTitle) cTitle.textContent = p.calibTitle;
+      if (cIntro) cIntro.textContent = p.calibIntro;
+
+      // Regenerate scripts for active console
+      document.getElementById('clearLibraryScriptBox').textContent = buildClearLibrarySnippet();
+      document.getElementById('automationScriptBox').textContent = buildConsoleAutomationSnippet(p);
+
+      updateStats();
+      renderModList();
+      renderCalib();
     }
 
     function toggleAutoCheckWeb() {
@@ -545,7 +695,7 @@
       var mod = MODS.find(function (m) { return m.id === id; });
       var key = (mod && mod.bnetId) ? mod.bnetId : String(id);
       if (!state.mods[key]) {
-        if (state.mods[id]) {
+        if (state.mods[id] && currentConsole === 'series_s') {
           state.mods[key] = { web: !!state.mods[id].web, dl: !!state.mods[id].dl, ord: !!state.mods[id].ord };
         } else {
           state.mods[key] = { web: false, dl: false, ord: false };
@@ -674,6 +824,20 @@
       }
     }
 
+    function copyPlainTextOrder() {
+      var p = getActiveProfile();
+      var lines = ['=== SKYRIM SE 2026 LOAD ORDER — ' + p.label.toUpperCase() + ' (' + p.mods.length + ' MODS) ===', ''];
+      var lastZone = '';
+      p.mods.forEach(function (m) {
+        if (m.zone !== lastZone) {
+          lines.push('--- ' + m.zone + ' ---');
+          lastZone = m.zone;
+        }
+        lines.push('#' + pad2(m.id) + ' ' + m.name + ' (' + formatSize(m.sizeMb) + ')');
+      });
+      copyText(lines.join('\n'), 'Lista Ordenada ' + p.label + ' (.txt)');
+    }
+
     function pad2(n) {
       return n < 10 ? '0' + n : String(n);
     }
@@ -685,6 +849,7 @@
     }
 
     function updateStats() {
+      var p = getActiveProfile();
       var webDone = 0, dlDone = 0, ordDone = 0, totalMb = 0, dlMb = 0;
       MODS.forEach(function (m) {
         totalMb += m.sizeMb;
@@ -704,11 +869,11 @@
       document.getElementById('barOrd').style.width = ((ordDone / totalCount) * 100).toFixed(1) + '%';
 
       var totalGb = totalMb / 1024;
-      var freeGb = 15.0 - totalGb;
-      document.getElementById('statSpaceText').textContent = totalGb.toFixed(2).replace('.', ',') + ' / 15 GB';
-      document.getElementById('barSpace').style.width = Math.min(100, (totalGb / 15.0) * 100).toFixed(1) + '%';
+      var freeGb = p.capGb - totalGb;
+      document.getElementById('statSpaceText').textContent = totalGb.toFixed(2).replace('.', ',') + ' / ' + p.capGb + ' GB';
+      document.getElementById('barSpace').style.width = Math.min(100, (totalGb / p.capGb) * 100).toFixed(1) + '%';
       document.getElementById('statDoubleSpaceHint').textContent =
-        'Baixado: ' + (dlMb / 1024).toFixed(2).replace('.', ',') + ' GB • Livre: ~' + freeGb.toFixed(2).replace('.', ',') + ' GB';
+        'Baixado: ' + (dlMb / 1024).toFixed(2).replace('.', ',') + ' GB • Livre: ~' + freeGb.toFixed(2).replace('.', ',') + ' GiB';
 
       var nextPending = MODS.find(function (m) { return !getModState(m.id).web; });
       var btnLabel = document.getElementById('btnNextPendingLabel');
@@ -849,8 +1014,9 @@
     }
 
     function renderCalib() {
+      var p = getActiveProfile();
       var container = document.getElementById('calibChecklist');
-      container.innerHTML = CALIB_STEPS.map(function (step) {
+      container.innerHTML = p.calibSteps.map(function (step) {
         var done = !!state.calib[step.key];
         return (
           '<div onclick="toggleCalib(\'' + step.key + '\')" class="flex items-start gap-3 p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 transition-all duration-200 cursor-pointer">' +
@@ -930,32 +1096,38 @@
       ];
     }
 
-    function buildConsoleAutomationSnippet() {
-      var manifestPayload = MODS.map(function (m) {
+    function buildConsoleAutomationSnippet(profile) {
+      var p = profile || getActiveProfile();
+      var totalMb = p.mods.reduce(function (a, m) { return a + m.sizeMb; }, 0);
+      var totalGib = (totalMb / 1024).toFixed(2).replace('.', ',');
+      var freeGib = (p.capGb - totalMb / 1024).toFixed(2).replace('.', ',');
+      var manifestPayload = p.mods.map(function (m) {
         return { id: m.id, bnetId: m.bnetId, legacyId: m.legacyId, name: m.name };
       });
 
       return [
-        '// === SMART-SYNC REST API v2 — SKYRIM V2.5.0 CINEMA MÍTICO & MAGOS (87 MODS • 7,16 GiB) ===',
+        '// === SMART-SYNC REST API v2 — SKYRIM V2.6.0 ' + p.label.toUpperCase() + ' (' + p.mods.length + ' MODS • ' + totalGib + ' GiB / ' + p.capLabel + ') ===',
         '// 1. Esteja logado em https://creations.bethesda.net/en/skyrim/library',
         '// 2. Abra o Console (F12), cole este script inteiro e aperte Enter (~20 segundos).',
         '(async function() {',
         '  const MODS = ' + JSON.stringify(manifestPayload) + ';',
-        '  const TARGET_SET = new Set(MODS.map(m => m.bnetId));'
+        '  const TARGET_SET = new Set(MODS.map(m => m.bnetId));',
+        '  const PROFILE_LABEL = ' + JSON.stringify(p.label) + ';',
+        '  const PROFILE_COLOR = ' + JSON.stringify(p.primary) + ';',
+        '  const SIZE_INFO = ' + JSON.stringify(totalGib + ' GiB / ' + p.capLabel + ' (~' + freeGib + ' GiB livres)') + ';'
       ].concat(buildTokenHelperLines()).concat([
-        '  localStorage.removeItem("skyrim_autopilot_done_v1");',
         '  ["skyrim-xb-helper", "bnet-auto-frame"].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });',
         '  let stop = false, okCount = 0, prunedCount = 0, failList = [];',
         '  const hud = document.createElement("div");',
         '  hud.id = "skyrim-xb-helper";',
-        '  hud.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:999999;background:#0f172a;color:#f8fafc;border:2px solid #38bdf8;border-radius:14px;padding:16px;font-family:system-ui,sans-serif;width:440px;box-shadow:0 16px 40px rgba(0,0,0,.75);";',
+        '  hud.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:999999;background:#0f172a;color:#f8fafc;border:2px solid " + PROFILE_COLOR + ";border-radius:14px;padding:16px;font-family:system-ui,sans-serif;width:440px;box-shadow:0 16px 40px rgba(0,0,0,.75);";',
         '  document.body.appendChild(hud);',
         '  const renderHud = (idx, title, sub, stateMode = "run") => {',
         '    const pct = Math.round((idx / MODS.length) * 100);',
-        '    const color = stateMode === "err" ? "#ef4444" : (stateMode === "done" ? "#22c55e" : "#38bdf8");',
+        '    const color = stateMode === "err" ? "#ef4444" : (stateMode === "done" ? "#22c55e" : PROFILE_COLOR);',
         '    hud.style.borderColor = color;',
         '    const failHtml = failList.length ? `<div style="margin-top:8px;max-height:110px;overflow:auto;background:#1e293b;padding:8px;border-radius:8px;font-size:11px;color:#fca5a5"><b>Falhas (${failList.length}):</b><br/>` + failList.map(m => `#${String(m.id).padStart(2,"0")} <a href="https://creations.bethesda.net/en/skyrim/details/${m.bnetId}" target="_blank" style="color:#38bdf8;text-decoration:underline">${m.name}</a> (${m.reason})`).join("<br/>") + `</div>` : "";',
-        '    hud.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:${color}"><span>SMART-SYNC V2.5 • ${idx}/${MODS.length} (${pct}%)</span><span>Podados: ${prunedCount} | V2.5: ${okCount}/${MODS.length}</span></div>` +',
+        '    hud.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:${color}"><span>SMART-SYNC ${PROFILE_LABEL} • ${idx}/${MODS.length} (${pct}%)</span><span>Podados: ${prunedCount} | OK: ${okCount}/${MODS.length}</span></div>` +',
         '      `<div style="width:100%;height:7px;background:#1e293b;border-radius:99px;margin:8px 0;overflow:hidden"><div style="width:${pct}%;height:100%;background:${color};transition:width .2s"></div></div>` +',
         '      `<div style="font-size:13px;font-weight:600;color:#f1f5f9">${title}</div>` +',
         '      `<div style="font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.4">${sub}</div>` + failHtml +',
@@ -972,7 +1144,7 @@
         '    renderHud(0, "Sessão Não Autenticada (Sem Token)", "Confirme que você está em creations.bethesda.net e logado no canto superior direito, recarregue (F5) e cole novamente.", "err");',
         '    return;',
         '  }',
-        '  renderHud(0, "Fase 1/3: Limpando sobras de versões anteriores...", "Removendo da Library apenas os mods substituídos na V2.5...", "run");',
+        '  renderHud(0, "Fase 1/3: Limpando mods fora da lista...", `Removendo sobras incompatíveis com ${PROFILE_LABEL}...`, "run");',
         '  const existingMap = await fetchSubscribedMap(token);',
         '  for (const [cid, item] of existingMap.entries()) {',
         '    if (stop) return;',
@@ -1017,13 +1189,13 @@
         '  for (let i = 0; i < MODS.length && !stop; i++) {',
         '    const m = MODS[i];',
         '    if (existingMap.has(m.bnetId)) { okCount++; continue; }',
-        '    renderHud(i + 1, `Fase 2/3: #${String(m.id).padStart(2,"0")} ${m.name}`, "Inscrevendo pacote V2.5 Cinema Mítico...", "run");',
+        '    renderHud(i + 1, `Fase 2/3: #${String(m.id).padStart(2,"0")} ${m.name}`, `Inscrevendo pacote ${PROFILE_LABEL}...`, "run");',
         '    const res = await putSubscribe(m);',
         '    if (res.ok) okCount++; else failList.push({ ...m, reason: res.reason });',
         '    await sleep(190);',
         '  }',
         '  if (stop) return;',
-        '  renderHud(MODS.length, "Fase 3/3: Auditando 87/87 no servidor Bethesda...", "Conferindo GET /ugcmods/v2/content/subscribe?product=SKYRIM...", "run");',
+        '  renderHud(MODS.length, `Fase 3/3: Auditando ${MODS.length}/${MODS.length} no servidor Bethesda...`, "Conferindo GET /ugcmods/v2/content/subscribe?product=SKYRIM...", "run");',
         '  await sleep(800);',
         '  let serverMap = await fetchSubscribedMap(token);',
         '  const missingAfter = MODS.filter(m => !serverMap.has(m.bnetId));',
@@ -1036,7 +1208,7 @@
         '  failList = MODS.filter(m => !serverMap.has(m.bnetId)).map(m => ({ ...m, reason: "Não confirmado no GET /subscribe" }));',
         '  okCount = verifiedCount;',
         '  if (verifiedCount === MODS.length) {',
-        '    renderHud(MODS.length, `SUCESSO TOTAL: ${verifiedCount}/${MODS.length} Mods V2.5 Confirmados!`, `Podados: ${prunedCount} | Ativos na Library: ${serverMap.size} (7,16 GiB • ~7,84 GiB livres). No Xbox Series S, baixe em Creations e ordene de #01 a #87 em Modo Offline!`, "done");',
+        '    renderHud(MODS.length, `SUCESSO TOTAL: ${verifiedCount}/${MODS.length} Mods (${PROFILE_LABEL})!`, `Podados: ${prunedCount} | Ativos na Library: ${serverMap.size} (${SIZE_INFO}). No console, limpe o Espaço Reservado, baixe tudo e ordene #01 a #${MODS.length} em Modo Offline!`, "done");',
         '  } else {',
         '    renderHud(MODS.length, `Confirmados no Servidor: ${verifiedCount}/${MODS.length}`, "Quase lá! Verifique os itens listados abaixo ou clique em Recarregar Library.", "err");',
         '  }',
@@ -1045,13 +1217,13 @@
     }
 
     function copyAutomationScript() {
-      var code = buildConsoleAutomationSnippet();
-      copyText(code, 'Smart-Sync V2.5 (87 Mods Cinema Mítico)');
+      var p = getActiveProfile();
+      copyText(buildConsoleAutomationSnippet(p), 'Passo 2: Smart-Sync ' + p.label + ' (' + p.mods.length + ' Mods)');
     }
 
     function buildClearLibrarySnippet() {
       return [
-        '// === LIMPADOR DIRETO VIA REST API v2 — SKYRIM LIBRARY (BETHESDA.NET) ===',
+        '// === PASSO 1: ZERAR 100% DA MY LIBRARY VIA REST API v2 (BETHESDA.NET) ===',
         '// Logado em https://creations.bethesda.net/en/skyrim/library, cole no Console (F12) e aperte Enter.',
         '(async function() {'
       ].concat(buildTokenHelperLines()).concat([
@@ -1070,7 +1242,7 @@
         '    const b = document.getElementById("bnet-stop-btn"); if (b) b.onclick = () => { stop = true; setHud("Limpeza Pausada", "Interrompido pelo usuário.", "done"); };',
         '    const r = document.getElementById("bnet-reload-btn"); if (r) r.onclick = () => window.location.reload();',
         '  };',
-        '  setHud("LIMPEZA API v2", "Autenticando sessão Bethesda.net...", "run");',
+        '  setHud("PASSO 1 • LIMPEZA TOTAL", "Autenticando sessão Bethesda.net...", "run");',
         '  const token = await acquireIdToken(false);',
         '  if (!token) { setHud("ERRO DE LOGIN", "Faça login em creations.bethesda.net, aperte F5 e tente novamente.", "err"); return; }',
         '  const attempted = new Set();',
@@ -1093,97 +1265,14 @@
         '  }',
         '  if (!stop) {',
         '    const after = await fetchSubscribedMap(token);',
-        '    setHud("LIBRARY LIMPA!", `Concluído! Removidos: ${removed} | Restantes na conta: ${after.size}${skipped ? " (itens oficiais fixos ignorados: " + skipped + ")" : ""}.`, "done");',
+        '    setHud("LIBRARY 100% LIMPA!", `Concluído! Removidos: ${removed} | Restantes: ${after.size}${skipped ? " (itens oficiais fixos ignorados: " + skipped + ")" : ""}. Agora cole o Passo 2 (Smart-Sync)!`, "done");',
         '  }',
         '})();'
       ]).join('\n');
     }
 
     function copyClearLibraryScript() {
-      copyText(buildClearLibrarySnippet(), 'Script API de Limpeza da Library');
-    }
-
-    function buildHotfixSwapSnippet() {
-      return [
-        '// === UPGRADE CIRÚRGICO V2.3 → V2.5.0 (~8s) — CINEMA MÍTICO + MAGOS + WILDLANDS RENEWAL ===',
-        '// Cole no Console (F12) logado em https://creations.bethesda.net/en/skyrim/library',
-        '(async function() {'
-      ].concat(buildTokenHelperLines()).concat([
-        '  const token = await acquireIdToken(false);',
-        '  if (!token) { alert("Faça login em creations.bethesda.net, aperte F5 e cole novamente."); return; }',
-        '  const REMOVE = [',
-        '    { id: "097cb9b0-e543-43e9-ab29-46365bb4e89a", name: "OLD Lux v 7.1 - Master File" },',
-        '    { id: "98903899-c893-48dd-b96c-840ab221779f", name: "OLD Skyland Bits and Bobs (797 MB)" },',
-        '    { id: "23c08480-c611-4c44-9997-f9b44be7560e", name: "OLD SRP Architecture 2K - Part 1 (1,65 GB)" },',
-        '    { id: "334113cc-ad69-484c-ac43-230c4f7bb94d", name: "OLD SRP Architecture 2K - Part 2 (1,54 GB)" },',
-        '    { id: "2d01fb32-2469-48b8-a397-7d1d21da49d4", name: "OLD Illustrious Whiterun 2K (537 MB)" },',
-        '    { id: "d058f69d-1734-4091-9278-af5794550b8f", name: "OLD Sons of Skyrim 2k (342 MB)" },',
-        '    { id: "3cbfd96a-d5cc-4ff7-a6ff-f67db10e9635", name: "OLD Legacy of Ysgramor 2k (70 MB)" },',
-        '    { id: "7c34465e-fac0-4378-83f7-a8af4b4e2e4e", name: "OLD GDB\'s The Revenge (154 MB)" },',
-        '    { id: "9b085660-ba68-4140-bb62-3bedd571cca2", name: "OLD Skoglendi (Green Tundra)" },',
-        '    { id: "d7b08b61-e7f8-42c0-9be7-aafa27370474", name: "OLD Origins of Forest" },',
-        '    { id: "4f4642c6-2841-4a13-b3fc-aaac078dfc20", name: "OLD Cathedral 3D Pine Grass" },',
-        '    { id: "89eaa99c-9dc5-4dcc-8c4f-b73ea19b567d", name: "OLD Fabled Forests Author\'s Choice 1k" },',
-        '    { id: "be476c43-c71f-4ead-8af9-2cb555e1bc21", name: "OLD JK\'s Interiors AiO" },',
-        '    { id: "9a3db0a7-ae8a-4be8-8665-6bfc7a0d6264", name: "OLD JK\'s Interiors + JK\'s Skyrim Patch" },',
-        '    { id: "cc2945b5-c4a6-4c3a-ab46-ac6cffb31f6e", name: "OLD Capital Whiterun JK Combo Patch" },',
-        '    { id: "1de3a7f2-7b1b-4046-b9ac-7144111c7815", name: "OLD Lux v 7.1 - Plugin" },',
-        '    { id: "c8fa0a02-e38f-44fa-a8ef-7f1e937f3e30", name: "OLD Lux - Updated USSEP Patch" },',
-        '    { id: "7d00fe62-ebab-4d20-a8f2-cbdeeed2bfeb", name: "OLD Lux - Free CC Content Patch" },',
-        '    { id: "1b8d0adc-0108-40ad-9ac9-c9efdcce06e4", name: "OLD JK\'s Interiors - Lux Patch" },',
-        '    { id: "acf7eb2a-db4b-4163-a291-9d3a456399c3", name: "OLD Simple Performance INI Tweaks (cortava grama!)" }',
-        '  ];',
-        '  const ADD = [',
-        '    { id: "2e7b2cec-c841-4b3f-8682-1ac93ce328d4", name: "#08 Kittytails VFX AIO (ESL)" },',
-        '    { id: "91a5022a-9a0b-41a5-b253-4027d200b071", name: "#10 Dialogue Interface ReShaped (ESL)" },',
-        '    { id: "78e76572-9397-4715-84af-24d41f16ce39", name: "#15 Odin - Skyrim Magic Overhaul (SWF)" },',
-        '    { id: "1948d031-5664-49ef-9dce-8c3cea57e223", name: "#16 KittyTail Spells AiO" },',
-        '    { id: "19023dc4-1a9a-46f8-83ed-c90e4e877488", name: "#17 Strange Runes Lite" },',
-        '    { id: "ab0077a0-0736-4f3c-95e8-253aa62cdad5", name: "#18 Praedy\'s Staves AiO 1k (ESL)" },',
-        '    { id: "7e36138e-9e43-4ed5-803e-d0037f6979d5", name: "#21 Skytone - Myriad of Miscellanea - Performance" },',
-        '    { id: "df9d597d-49cb-427f-8ae9-fe0056740d2b", name: "#26 SRP Architecture & DLCs 1k512" },',
-        '    { id: "a900cbe9-89de-49b4-9e13-35a263fafbc6", name: "#38 Opulent Outfits 1K Mage Robe Overhaul" },',
-        '    { id: "8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5", name: "#49 360 Walk and Run Standalone" },',
-        '    { id: "a2ca2c40-ffab-4c55-b6c2-ac8e428903c1", name: "#50 Verolevi Animations AiO" },',
-        '    { id: "91a34e6a-f189-40ee-813f-841e0b8eca23", name: "#52 Wildlands Renewal - DCE Version (Grass Only) (ESL)" },',
-        '    { id: "e27f9eeb-1273-477c-a4f8-d157dc9edaf2", name: "#53 Wildlands Renewal - Green Tundra Patch (ESL)" },',
-        '    { id: "9a6af37b-cb38-4ddc-b5f8-cb7ddea9cba3", name: "#57 Fabled Forests of Mythic Proportions 1K" },',
-        '    { id: "8d625ecb-0a7f-4a96-b5d1-333ac1fe757a", name: "#70 Picta Series - Improved Sky Meshes" },',
-        '    { id: "5844cccc-cb57-4029-9fd7-8f8a3df11e12", name: "#72 DVLaSS - Dynamic Volumetric Lighting (ESL)" },',
-        '    { id: "6bb7baf6-63dc-4ab8-b14c-598decd0154b", name: "#73 Volumetric Mists (Performance)" },',
-        '    { id: "d3e6bef1-7eb7-4fc7-abb3-a4c82fc78f1a", name: "#74 R.A.S.S. (Shaders and Effects)" },',
-        '    { id: "49146818-60db-4fa0-bb27-b62cf0c6df04", name: "#80 Window Shadows RT - Updated (Standalone)" },',
-        '    { id: "4f04e813-b710-49f2-a028-2130dd8cec4a", name: "#81 Luminosity Lighting Overhaul v 4.2" },',
-        '    { id: "86f28d72-7fcc-4d45-bc16-0a24fbc73342", name: "#82 RLO Interiors - No Light Source Changes" },',
-        '    { id: "55767f0d-28c0-44cb-bd3f-070d86f007b4", name: "#83 Modern Brawl Bug Fix [XB1]" },',
-        '    { id: "1cdc270e-930f-4c83-a5d2-977b03b04e40", name: "#84 [XB1] Insignificant Object Remover" },',
-        '    { id: "d408e0b7-b136-44d3-9566-8c5e7d213a9d", name: "#85 Debug Menu" }',
-        '  ];',
-        '  for (const r of REMOVE) {',
-        '    await fetch(`${BASE_API}/ugcmods/v2/content/${r.id}/preference`, {',
-        '      method: "PUT", mode: "cors", credentials: "include", headers: makeHeaders(token),',
-        '      body: JSON.stringify({ preferences: { subscribe: false } })',
-        '    });',
-        '    await sleep(140);',
-        '    console.log("🗑️ Removido da Library:", r.name);',
-        '  }',
-        '  for (const a of ADD) {',
-        '    await fetch(`${BASE_API}/ugcmods/v2/content/${a.id}/preference`, {',
-        '      method: "PUT", mode: "cors", credentials: "include", headers: makeHeaders(token),',
-        '      body: JSON.stringify({ preferences: { subscribe: true } })',
-        '    });',
-        '    await sleep(160);',
-        '    console.log("✅ Adicionado na Library:", a.name);',
-        '  }',
-        '  const map = await fetchSubscribedMap(token);',
-        '  alert(`Upgrade V2.5.0 (Cinema Mítico & Magos) concluído!\\nTotal na Library: ${map.size} (7,16 GiB • ~7,84 GiB livres).\\n\\nNo Xbox: ordene #01 a #87 em Modo Offline, dê Quit no Skyrim e Reinicie o Console!`);',
-        '  window.location.reload();',
-        '})();'
-      ]).join('\n');
-    }
-
-    function copyHotfixSwapScript() {
-      copyText(buildHotfixSwapSnippet(), 'Upgrade Cirúrgico V2.5.0 (Cinema Mítico & Magos)');
+      copyText(buildClearLibrarySnippet(), 'Passo 1: Script API de Limpeza Total da Library');
     }
 
     function exportState() {
@@ -1203,10 +1292,18 @@
         try {
           var parsed = JSON.parse(e.target.result);
           if (parsed && typeof parsed === 'object') {
-            state = { mods: parsed.mods || {}, calib: parsed.calib || {} };
+            state = {
+              selectedConsole: parsed.selectedConsole || currentConsole,
+              mods: parsed.mods || {},
+              calib: parsed.calib || {}
+            };
+            if (PROFILES[state.selectedConsole]) {
+              currentConsole = state.selectedConsole;
+              MODS = PROFILES[currentConsole].mods;
+              applyConsoleTheme(PROFILES[currentConsole]);
+            }
             saveState();
-            renderModList();
-            renderCalib();
+            refreshProfileUI();
             showToast('Progresso importado com sucesso!');
           }
         } catch (err) {
@@ -1218,7 +1315,7 @@
 
     function resetProgress() {
       if (!confirm('Deseja zerar as marcações locais deste painel?')) return;
-      state = { mods: {}, calib: {} };
+      state = { selectedConsole: currentConsole, mods: {}, calib: {} };
       saveState();
       renderModList();
       renderCalib();
@@ -1247,13 +1344,17 @@
       return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
-    // Inicialização
-    document.getElementById('hotfixArmorScriptBox').textContent = buildHotfixSwapSnippet();
-    document.getElementById('clearLibraryScriptBox').textContent = buildClearLibrarySnippet();
-    document.getElementById('automationScriptBox').textContent = buildConsoleAutomationSnippet();
-    updateStats();
-    renderModList();
-    renderCalib();
+    // Inicialização Dual-Console
+    if (state.selectedConsole && PROFILES[state.selectedConsole]) {
+      currentConsole = state.selectedConsole;
+      MODS = PROFILES[currentConsole].mods;
+    } else {
+      currentConsole = 'series_s';
+      MODS = PROFILES.series_s.mods;
+      openConsoleModal();
+    }
+    applyConsoleTheme(getActiveProfile());
+    refreshProfileUI();
   </script>
 </body>
 </html>

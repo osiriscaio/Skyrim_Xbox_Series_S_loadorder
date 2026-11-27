@@ -1,0 +1,1282 @@
+[
+  {
+    "id": 1,
+    "bnetId": "fe05e888-47cb-445d-a070-bb3aa5765c99",
+    "legacyId": 2947658,
+    "title": "Unofficial Skyrim Special Edition Patch [USSEP]",
+    "author": "Arthmoor",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 302561250,
+    "sizeMb": 288.54,
+    "files": [
+      "unofficial skyrim special edition patch.esp",
+      "unofficial skyrim special edition patch.ini",
+      "unofficial skyrim special edition patch_xbox.bsa",
+      "unofficial skyrim special edition patch - Textures_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm",
+      "ccbgssse001-fish.esm",
+      "ccqdrsse001-survivalmode.esl",
+      "ccbgssse037-curios.esl",
+      "ccbgssse025-advdsgs.esm",
+      "_ResourcePack.esl"
+    ]
+  },
+  {
+    "id": 2,
+    "bnetId": "d32b3566-b46e-48c7-82c8-3deaa1edd4e9",
+    "legacyId": 4326928,
+    "title": "Simple Workaround Framework",
+    "author": "aWildTommas",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 2242327,
+    "sizeMb": 2.14,
+    "files": [
+      "Simple Workaround Framework.esp",
+      "Simple Workaround Framework.ini",
+      "Simple Workaround Framework_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm",
+      "ccBGSSSE001-Fish.esm",
+      "ccBGSSSE025-AdvDSGS.esm",
+      "ccQDRSSE001-SurvivalMode.esl"
+    ]
+  },
+  {
+    "id": 3,
+    "bnetId": "05c3dd40-b12f-4414-abb8-d389928ba2fc",
+    "legacyId": 4343041,
+    "title": "Realistic Equipment - SE Edition",
+    "author": "aWildTommas",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 12014594,
+    "sizeMb": 11.46,
+    "files": [
+      "Realistic Equipment.esp",
+      "Realistic Equipment_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm",
+      "ccBGSSSE001-Fish.esm",
+      "ccBGSSSE025-AdvDSGS.esm",
+      "Simple Workaround Framework.esp"
+    ]
+  },
+  {
+    "id": 4,
+    "bnetId": "ac3ffcd0-2943-47f3-b365-e6fd1b980cc9",
+    "legacyId": 4344623,
+    "title": "Reforging to the Masses (Weapon Expansion) - SWF Edition",
+    "author": "aWildTommas",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 54396263,
+    "sizeMb": 51.88,
+    "files": [
+      "RFM.esm"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm",
+      "Simple Workaround Framework.esp"
+    ]
+  },
+  {
+    "id": 5,
+    "bnetId": "2e7b2cec-c841-4b3f-8682-1ac93ce328d4",
+    "legacyId": null,
+    "title": "Kittytails VFX AIO",
+    "author": "NaughtyMolly",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 2927727,
+    "sizeMb": 2.79,
+    "files": [
+      "Kittytail VFX AIO.esl",
+      "Kittytail VFX AIO_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 6,
+    "bnetId": "29b8495b-6f70-4130-afd8-fea999034f81",
+    "legacyId": 4281182,
+    "title": "Nordic SkyHUD",
+    "author": "Devilsplay77",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 492319,
+    "sizeMb": 0.47,
+    "files": [
+      "Nordic SkyHUD.esp",
+      "Nordic SkyHUD.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 7,
+    "bnetId": "91a5022a-9a0b-41a5-b253-4027d200b071",
+    "legacyId": null,
+    "title": "Dialogue Interface ReShaped",
+    "author": "WizarddAF",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 64932,
+    "sizeMb": 0.06,
+    "files": [
+      "DialogueInterfaceReShaped.esp",
+      "DialogueInterfaceReShaped_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 8,
+    "bnetId": "2d5ff0fe-249d-49f1-9aa5-60043ee44762",
+    "legacyId": null,
+    "title": "Kontrol - Updated",
+    "author": "TommasPatches",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 3598,
+    "sizeMb": 0,
+    "files": [
+      "Kontrol - Updated.esp",
+      "Kontrol - Updated_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 9,
+    "bnetId": "25f42b49-82ad-4218-a2e0-9a6d4e93f5a7",
+    "legacyId": 4231363,
+    "title": "DMH Busty Skeevers",
+    "author": "daddymchugenuts",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 300827,
+    "sizeMb": 0.29,
+    "files": [
+      "DMH Busty Skeevers.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 10,
+    "bnetId": "bb5077d5-39f6-46b7-8497-28cdbf7ae038",
+    "legacyId": 3304897,
+    "title": "Display Enhancements (XB1)",
+    "author": "Bradenm1",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 727394,
+    "sizeMb": 0.69,
+    "files": [
+      "Display Enhancements.esp"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 11,
+    "bnetId": "d9cb9a1c-4b5f-4f73-9505-987aa4f0930d",
+    "legacyId": 4269547,
+    "title": "Audio SFX Overhaul",
+    "author": "clofas1",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 136126582,
+    "sizeMb": 129.82,
+    "files": [
+      "AudioSFXOverhaul.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 12,
+    "bnetId": "78e76572-9397-4715-84af-24d41f16ce39",
+    "legacyId": 4354541,
+    "title": "Odin - Skyrim Magic Overhaul (SWF Edition)",
+    "author": "aWildTommas",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 35544276,
+    "sizeMb": 33.9,
+    "files": [
+      "Odin - Skyrim Magic Overhaul.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm",
+      "Simple Workaround Framework.esp"
+    ]
+  },
+  {
+    "id": 13,
+    "bnetId": "1948d031-5664-49ef-9dce-8c3cea57e223",
+    "legacyId": 4351878,
+    "title": "KittyTail Spells AiO",
+    "author": "Snipey360",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 57671589,
+    "sizeMb": 55,
+    "files": [
+      "KittyTail AiO.esp",
+      "KittyTail AiO.ini",
+      "KittyTail AiO_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 14,
+    "bnetId": "19023dc4-1a9a-46f8-83ed-c90e4e877488",
+    "legacyId": 4298654,
+    "title": "Strange Runes Lite",
+    "author": "Devilsplay77",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 23893837,
+    "sizeMb": 22.79,
+    "files": [
+      "StrangeRunes.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 15,
+    "bnetId": "ab0077a0-0736-4f3c-95e8-253aa62cdad5",
+    "legacyId": 4269994,
+    "title": "Praedy's Staves AiO 1k (Default Version)",
+    "author": "WillOhTheWisp",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 67722914,
+    "sizeMb": 64.59,
+    "files": [
+      "Praedy's StavesAIO.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Dawnguard.esm",
+      "Simple Workaround Framework.esp"
+    ]
+  },
+  {
+    "id": 16,
+    "bnetId": "db22edc7-d952-4fcb-bfeb-e5c69f697f26",
+    "legacyId": 4298176,
+    "title": "A SMIM Against God",
+    "author": "hebsevenfour",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 190652478,
+    "sizeMb": 181.82,
+    "files": [
+      "SMIM-SE-Merged-All.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 17,
+    "bnetId": "7e36138e-9e43-4ed5-803e-d0037f6979d5",
+    "legacyId": 4331941,
+    "title": "Skytone - Myriad of Miscellanea - Performance",
+    "author": "TXTEC",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 78419067,
+    "sizeMb": 74.79,
+    "files": [
+      "Divergence - Myriad of Miscellanea.esp",
+      "Divergence - Myriad of Miscellanea_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 18,
+    "bnetId": "f9ccd915-2485-41e2-9644-8792c34ce0dd",
+    "legacyId": null,
+    "title": "High Quality Ivy Replacer 1k - Variation 1",
+    "author": "GroovyKick24",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 10281821,
+    "sizeMb": 9.81,
+    "files": [
+      "Ivy Replacer BOS.esp",
+      "Ivy Replacer BOS_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 19,
+    "bnetId": "df9d597d-49cb-427f-8ae9-fe0056740d2b",
+    "legacyId": 4281565,
+    "title": "SRP Architecture & DLCs 1k512",
+    "author": "BraccaMykar79",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 719443093,
+    "sizeMb": 686.11,
+    "files": [
+      "SRP Arch-DLCs.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 20,
+    "bnetId": "6d864d08-be0a-4b69-a75d-3f28267771a2",
+    "legacyId": 4280723,
+    "title": "SRP Dungeons 1k512",
+    "author": "BraccaMykar79",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 337244594,
+    "sizeMb": 321.62,
+    "files": [
+      "SRP Dungeons.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 21,
+    "bnetId": "a93d90ec-5c9f-4b3e-ab3b-fbcb7bf97b24",
+    "legacyId": 4194826,
+    "title": "Tamrielic Textures 1 - Landscapes (1K-1K)",
+    "author": "ciathyza",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 178407683,
+    "sizeMb": 170.14,
+    "files": [
+      "tamrielictextures01_landscapes.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 22,
+    "bnetId": "44c50052-9f94-4bfa-b38a-81b54311e257",
+    "legacyId": 4194832,
+    "title": "Tamrielic Textures 1 - Landscapes (Green Option)",
+    "author": "ciathyza",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 43047266,
+    "sizeMb": 41.05,
+    "files": [
+      "tamrielictextures01_landscapes_green.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 23,
+    "bnetId": "2144a6f4-b525-4a0c-9ef2-e41208d06225",
+    "legacyId": 4150681,
+    "title": "Blended Roads Redone",
+    "author": "StoneSpiralGaming",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 22860368,
+    "sizeMb": 21.8,
+    "files": [
+      "Blended Roads Redone.esp",
+      "Blended Roads Redone.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 24,
+    "bnetId": "c04aef31-2293-443f-911f-618775057684",
+    "legacyId": 4150670,
+    "title": "Hyperborean Snow",
+    "author": "StoneSpiralGaming",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 21021255,
+    "sizeMb": 20.05,
+    "files": [
+      "Hyperborean Snow.esp",
+      "Hyperborean Snow - Textures.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 25,
+    "bnetId": "79b1ab4b-9277-4e55-9bef-b5bcd7b1d3a2",
+    "legacyId": 4235981,
+    "title": "Simplicity of Snow",
+    "author": "WillOhTheWisp",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 20688148,
+    "sizeMb": 19.73,
+    "files": [
+      "Simplicity of Snow.esp",
+      "Simplicity of Snow.ini",
+      "Simplicity of Snow_xbox.bsa",
+      "Simplicity of Snow - Textures_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 26,
+    "bnetId": "a1e07386-4418-427d-8995-86e062ab3f94",
+    "legacyId": 4307232,
+    "title": "Skytone - Cubemaps",
+    "author": "TXTEC",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 905920,
+    "sizeMb": 0.86,
+    "files": [
+      "Divergence - Cube Maps.esp",
+      "Divergence - Cube Maps_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 27,
+    "bnetId": "4f64358b-a5df-4790-bac1-4ac33cf114da",
+    "legacyId": 4313632,
+    "title": "Simply Realistic Armors & Weapons",
+    "author": "BraccaMykar79",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 709554979,
+    "sizeMb": 676.68,
+    "files": [
+      "Real General Tullius.esp",
+      "Real General Tullius.ini",
+      "Real General Tullius.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 28,
+    "bnetId": "fe6889b5-8edd-4305-9f0e-69c10e13b20d",
+    "legacyId": null,
+    "title": "New Legion 1k (SWF)",
+    "author": "Snipey360_NordwarUA",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 71406106,
+    "sizeMb": 68.1,
+    "files": [
+      "DIS_Heavy_Legion.esp",
+      "DIS_Heavy_Legion_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm",
+      "Simple Workaround Framework.esp"
+    ]
+  },
+  {
+    "id": 29,
+    "bnetId": "63809571-d451-466e-aac9-6a1615557afe",
+    "legacyId": null,
+    "title": "Unplayable Faction Armors 1k (SWF)",
+    "author": "Snipey360_NordwarUA",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 107115009,
+    "sizeMb": 102.15,
+    "files": [
+      "DIS_Armor_Fractions.esp",
+      "DIS_Armor_Fractions_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm",
+      "Simple Workaround Framework.esp"
+    ]
+  },
+  {
+    "id": 30,
+    "bnetId": "a900cbe9-89de-49b4-9e13-35a263fafbc6",
+    "legacyId": 4219858,
+    "title": "Opulent Outfits 1K Mage Robe Overhaul",
+    "author": "substill",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 106814735,
+    "sizeMb": 101.87,
+    "files": [
+      "opulent aio.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 31,
+    "bnetId": "2815fe8a-1a3e-47d1-8712-f13fe97b404d",
+    "legacyId": 4316242,
+    "title": "Divergence - Compendium of Beasts - AIO - 1K",
+    "author": "TXTEC",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 171614972,
+    "sizeMb": 163.66,
+    "files": [
+      "Divergence - Compendium of Beasts - AIO.esp",
+      "Divergence - Compendium of Beasts - AIO.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 32,
+    "bnetId": "934d8139-d478-4abe-b423-8ac9d61736b5",
+    "legacyId": 4033212,
+    "title": "Divine Embers HD by mindflux",
+    "author": "Vexona",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 24298535,
+    "sizeMb": 23.17,
+    "files": [
+      "divinehdembers.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 33,
+    "bnetId": "892f943a-aaf2-4323-8cca-b0ded4016a1d",
+    "legacyId": 4320119,
+    "title": "VAE2 - Visual Animated  Enchants 2-023",
+    "author": "l3st4t75",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 9866824,
+    "sizeMb": 9.41,
+    "files": [
+      "VAE2.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 34,
+    "bnetId": "a479bf14-bd34-48cc-aff6-cb7b768fa429",
+    "legacyId": 4244883,
+    "title": "RS Children Optimized",
+    "author": "Mandoo6435",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 30848485,
+    "sizeMb": 29.42,
+    "files": [
+      "RSkyrimChildren.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Dragonborn.esm",
+      "Hearthfires.esm"
+    ]
+  },
+  {
+    "id": 35,
+    "bnetId": "b85ca6d7-a9bc-45ec-a6b1-f2e022f0f228",
+    "legacyId": 4238237,
+    "title": "Bella Beauty AND THE BEASTS Bundle",
+    "author": "basspainter",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 112212864,
+    "sizeMb": 107.01,
+    "files": [
+      "bbbeastbundle.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 36,
+    "bnetId": "a0b75c6a-1c54-4dba-8fcd-14d5e0576132",
+    "legacyId": 4337459,
+    "title": "Subsurface Scattering Shaders for Skins",
+    "author": "youngemmawatson",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 46852,
+    "sizeMb": 0.04,
+    "files": [
+      "SubsurfaceScatteringShader.esp",
+      "SubsurfaceScatteringShader.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 37,
+    "bnetId": "44797002-072b-43d6-919b-7f512e591de4",
+    "legacyId": 4318966,
+    "title": "Comprehensive First Person Animation Overhaul - CFPAO",
+    "author": "Devilsplay77",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 844288,
+    "sizeMb": 0.81,
+    "files": [
+      "CFPAO.esp",
+      "CFPAO.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 38,
+    "bnetId": "61ea861e-8a0c-48e7-a189-4ab827d5818b",
+    "legacyId": 4271284,
+    "title": "XP32 Maximum Skeleton Special Extended Plus",
+    "author": "BraccaMykar79",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 1708428,
+    "sizeMb": 1.63,
+    "files": [
+      "XPMSE.esp",
+      "XPMSE.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 39,
+    "bnetId": "8bd2036e-7fdf-4ee2-9f2a-1ddf447d1ef5",
+    "legacyId": 4169053,
+    "title": "360 Walk and Run Standalone",
+    "author": "Skyfall515",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 786778,
+    "sizeMb": 0.75,
+    "files": [
+      "360WalkandRunPlus-RunBackwardSpeedAdjust.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 40,
+    "bnetId": "a2ca2c40-ffab-4c55-b6c2-ac8e428903c1",
+    "legacyId": 4285766,
+    "title": "Verolevi Animations AiO",
+    "author": "AdamVB",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 7754942,
+    "sizeMb": 7.4,
+    "files": [
+      "Animations-VeroleviAiO_p3.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 41,
+    "bnetId": "20c24db7-c1bf-49b9-a42f-9c519e379b1f",
+    "legacyId": 2970997,
+    "title": "VioLens - A Killmove Mod SE [XB1]",
+    "author": "The-Reko",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 1313796,
+    "sizeMb": 1.25,
+    "files": [
+      "VioLens SE.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 42,
+    "bnetId": "9b085660-ba68-4140-bb62-3bedd571cca2",
+    "legacyId": 4335752,
+    "title": "Skoglendi - A Grass Mod (Green Tundra)",
+    "author": "Devilsplay77",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 57079240,
+    "sizeMb": 54.44,
+    "files": [
+      "Skoglendi - A Grass Mod.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 43,
+    "bnetId": "3a0b885e-b068-4bf9-80dd-ecddf878d5a4",
+    "legacyId": 4057356,
+    "title": "Less Grass 60 Version",
+    "author": "GarBusGarBear",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 182,
+    "sizeMb": 0,
+    "files": [
+      "grass60.esp"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 44,
+    "bnetId": "01132b5b-c389-4706-ba70-cfaeb5991934",
+    "legacyId": 4011845,
+    "title": "Landscape Fixes For Grass Mods",
+    "author": "Code1k",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 8190048,
+    "sizeMb": 7.81,
+    "files": [
+      "Landscape Fixes For Grass Mods.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 45,
+    "bnetId": "2b032473-d1dd-42e7-9128-e7a89604d078",
+    "legacyId": 4153358,
+    "title": "Mari's Flora - All-in-One",
+    "author": "StoneSpiralGaming",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 36097011,
+    "sizeMb": 34.42,
+    "files": [
+      "Mari's Flora - All in One.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 46,
+    "bnetId": "8ee651c7-6aca-4da0-abff-1ee12243808c",
+    "legacyId": 4301023,
+    "title": "Happy Little Trees - Larger Trees",
+    "author": "Guizzu",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 59081693,
+    "sizeMb": 56.34,
+    "files": [
+      "HappyLittleTrees.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 47,
+    "bnetId": "060bbe7b-e9cb-4166-9a6c-49214ed13258",
+    "legacyId": 4317058,
+    "title": "Spaghetti's AIO / Capitals and Towns of Skyrim / Trees in Cities",
+    "author": "Ballsnaps1",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 4351963,
+    "sizeMb": 4.15,
+    "files": [
+      "SCT.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm",
+      "ccbgssse001-fish.esm"
+    ]
+  },
+  {
+    "id": 48,
+    "bnetId": "41f6cc87-078f-4e43-88a2-f4f13d975ee6",
+    "legacyId": null,
+    "title": "Green Tundra LOD",
+    "author": "deleted241129-000858",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 9177180,
+    "sizeMb": 8.75,
+    "files": [
+      "Green Tundra LOD.esp",
+      "Green Tundra LOD_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 49,
+    "bnetId": "8d625ecb-0a7f-4a96-b5d1-333ac1fe757a",
+    "legacyId": 4242394,
+    "title": "Picta Series - Improved Sky Meshes",
+    "author": "basspainter",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 1023152,
+    "sizeMb": 0.98,
+    "files": [
+      "pictaskymesh.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 50,
+    "bnetId": "edd90cb6-3150-4956-9d80-fd89bcb8efab",
+    "legacyId": 4302401,
+    "title": "DAWN: Dramatic Atmospheres, Weathers, & Nature",
+    "author": "clofas1",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 153531806,
+    "sizeMb": 146.42,
+    "files": [
+      "DAWN.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 51,
+    "bnetId": "5844cccc-cb57-4029-9fd7-8f8a3df11e12",
+    "legacyId": null,
+    "title": "DVLaSS - Dynamic Volumetric Lighting and Sun Shadows",
+    "author": "CegoPorts",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 5413054,
+    "sizeMb": 5.16,
+    "files": [
+      "DVLaSS.esp",
+      "DVLaSS_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 52,
+    "bnetId": "ad96197d-21cf-40a3-b1aa-c689400833f4",
+    "legacyId": 4318909,
+    "title": "DAWN Waters w/ Natural Waterfalls",
+    "author": "clofas1",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 15398662,
+    "sizeMb": 14.69,
+    "files": [
+      "_DAWN Water & Waterfalls.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 53,
+    "bnetId": "3cc29f01-1428-4e99-84a9-6d37149ea7b9",
+    "legacyId": 3007037,
+    "title": "Lanterns of Skyrim - Special Edition [XB1]",
+    "author": "MannyGT",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 411883,
+    "sizeMb": 0.39,
+    "files": [
+      "Lanterns Of Skyrim - All In One.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm"
+    ]
+  },
+  {
+    "id": 54,
+    "bnetId": "49146818-60db-4fa0-bb27-b62cf0c6df04",
+    "legacyId": null,
+    "title": "Window Shadows RT - Updated (Standalone)",
+    "author": "FatalIllusion",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 10061570,
+    "sizeMb": 9.6,
+    "files": [
+      "Shadows.esp",
+      "Shadows_xbox.bsa",
+      "Shadows - Textures_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 55,
+    "bnetId": "4f04e813-b710-49f2-a028-2130dd8cec4a",
+    "legacyId": null,
+    "title": "Luminosity Lighting Overhaul v 4.2",
+    "author": "FatalIllusion",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 250778,
+    "sizeMb": 0.24,
+    "files": [
+      "Luminosity Lighting Overhaul.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 56,
+    "bnetId": "86f28d72-7fcc-4d45-bc16-0a24fbc73342",
+    "legacyId": 4222759,
+    "title": "RLO Interiors - No Light Source Changes",
+    "author": "substill",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 92533,
+    "sizeMb": 0.09,
+    "files": [
+      "RLO - Interiors.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 57,
+    "bnetId": "55767f0d-28c0-44cb-bd3f-070d86f007b4",
+    "legacyId": 2995967,
+    "title": "Modern Brawl Bug Fix [XB1]",
+    "author": "EnaiSiaion",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 16598,
+    "sizeMb": 0.02,
+    "files": [
+      "Modern Brawl Bug Fix.esp"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 58,
+    "bnetId": "1cdc270e-930f-4c83-a5d2-977b03b04e40",
+    "legacyId": 3049177,
+    "title": "[XB1] Insignificant Object Remover",
+    "author": "AKcelsior",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 1455,
+    "sizeMb": 0,
+    "files": [
+      "Insignificant Object Remover.esp"
+    ],
+    "deps": [
+      "Skyrim.esm"
+    ]
+  },
+  {
+    "id": 59,
+    "bnetId": "d408e0b7-b136-44d3-9566-8c5e7d213a9d",
+    "legacyId": 4240482,
+    "title": "Debug Menu",
+    "author": "SkylerModder",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 616772,
+    "sizeMb": 0.59,
+    "files": [
+      "DebugMenu.esp",
+      "DebugMenu_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 60,
+    "bnetId": "39c6a829-bfca-4af7-9588-3745e23d6e9c",
+    "legacyId": 3010376,
+    "title": "Cheat Room (XB1)",
+    "author": "Bradenm1",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 1311875,
+    "sizeMb": 1.25,
+    "files": [
+      "Cheat Room.esp",
+      "Cheat Room_xbox.bsa"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  },
+  {
+    "id": 61,
+    "bnetId": "07b6749e-71f1-4c60-8a2b-f9e77d888b3c",
+    "legacyId": 4319624,
+    "title": "Alternate Perspective - Alternate Start",
+    "author": "Guizzu",
+    "published": true,
+    "deleted": false,
+    "marketplace": false,
+    "bytes": 5171085,
+    "sizeMb": 4.93,
+    "files": [
+      "AlternatePerspective.esp"
+    ],
+    "deps": [
+      "Skyrim.esm",
+      "Update.esm",
+      "Dawnguard.esm",
+      "HearthFires.esm",
+      "Dragonborn.esm"
+    ]
+  }
+]
